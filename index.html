@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة السرعة أونلاين ⚡ تحدي الأسئلة العامة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          animation: {
+            'pulse-fast': 'pulse 0.75s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'pop': 'pop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'float': 'float 3s ease-in-out infinite',
+          },
+          keyframes: {
+            pop: {
+              '0%': { transform: 'scale(0.94)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Cairo', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.11), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.12), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.08), transparent 45%);
+    }
+
+    .glass-box {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .neon-card {
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.12), inset 0 0 14px rgba(168, 85, 247, 0.05);
+      border-color: rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 55%, #ec4899 100%);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.34);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-neon:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.4);
+      filter: brightness(1.06);
+    }
+
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .choice-btn {
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.75);
+      background-color: rgba(30, 41, 59, 0.96);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    @keyframes emojiFloatUp {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.1);
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-220px) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .floating-reaction {
+      position: fixed;
+      bottom: 84px;
+      z-index: 65;
+      pointer-events: none;
+      animation: emojiFloatUp 2.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-item {
+      position: fixed;
+      top: -10vh;
+      z-index: 70;
+      pointer-events: none;
+      animation: confettiDrop linear forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Toast Notification -->
+  <div id="toastWrap" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] w-fit">
+    <div id="toastBox" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-2xl border backdrop-blur-md flex items-center gap-2"></div>
+  </div>
+
+  <!-- Floating Emoji Reaction Layer -->
+  <div id="reactionStage" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
+
+  <!-- Firebase Live Diagnostic & Settings Modal -->
+  <div id="firebaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="glass-box neon-card rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-4 my-auto animate-pop">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📡</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-white">حالة الاتصال بـ Firebase Realtime Database</h3>
+            <p class="text-xs text-slate-400">فحص الربط المباشر وقواعد القراءة والكتابة</p>
+          </div>
+        </div>
+        <button id="closeFirebaseModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Live Connection Diagnostics Card -->
+      <div class="p-4 rounded-2xl bg-slate-950/90 border border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="diagDot" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="diagStatusTitle" class="text-sm font-black text-amber-300">جاري فحص الاتصال...</span>
+          </div>
+          <button
+            id="runDiagTestBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black transition"
+          >
+            ⚡ اختبار القراءة والكتابة الآن
+          </button>
+        </div>
+        <p id="diagDetailText" class="text-xs text-slate-300 leading-relaxed">
+          المشروع المربوط حالياً: <code class="text-cyan-300">questions-9dd1d-default-rtdb.firebaseio.com</code>
+        </p>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div>
+          <label for="fbConfigTextarea" class="block text-xs font-extrabold text-slate-200 mb-1.5">
+            إعدادات Firebase (مضبوطة تلقائياً على مشروعك — عدّلها فقط إذا أردت مشروعاً آخر)
+          </label>
+          <textarea
+            id="fbConfigTextarea"
+            rows="5"
+            dir="ltr"
+            class="w-full p-3 rounded-2xl bg-slate-950 border border-white/15 focus:border-cyan-400 focus:outline-none font-mono text-xs text-cyan-200"
+          ></textarea>
+        </div>
+
+        <details class="rounded-2xl bg-slate-900/80 border border-white/10 p-3 text-xs">
+          <summary class="cursor-pointer font-extrabold text-amber-300 select-none">
+            🛡️ قواعد الأمان المقترحة لـ Realtime Database (Rules)
+          </summary>
+          <pre dir="ltr" class="mt-2 p-2.5 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto text-[11px] font-mono">{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomId": {
+        ".read": true,
+        ".write": "newData.exists() && $roomId.matches(/^[A-Z0-9]{4,8}$/)"
+      }
+    }
+  }
+}</pre>
+        </details>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <button
+          id="resetDefaultFirebaseBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold transition"
+        >
+          استعادة إعدادات questions-9dd1d
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="cancelFirebaseModalBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold transition"
+          >
+            إغلاق
+          </button>
+          <button
+            id="saveFirebaseModalBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition"
+          >
+            حفظ وتفعيل الاتصال ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 glass-box border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-right focus:outline-none group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">
+            ⚡
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-xl font-black bg-gradient-to-l from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent">
+                مسابقة السرعة أونلاين
+              </h1>
+              <!-- Live Firebase Status Indicator -->
+              <button
+                id="liveStatusPillBtn"
+                type="button"
+                title="اضغط لفحص حالة الاتصال بـ Firebase"
+                class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1.5 transition hover:brightness-110"
+              >
+                <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="liveStatusText">جاري الاتصال بـ Firebase...</span>
+              </button>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400">60 سؤال معلومات عامة • قدرات مساعدة • ترتيب مباشر</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="activeRoomPill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs font-extrabold">
+          <span>غرفة:</span>
+          <span id="activeRoomPillCode" class="font-mono tracking-widest text-white">-----</span>
+        </div>
+
+        <button
+          id="openFirebaseBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-cyan-200 text-xs font-extrabold flex items-center gap-1.5 transition"
+        >
+          <span>📡</span>
+          <span class="hidden sm:inline">فحص الربط</span>
+        </button>
+
+        <button
+          id="soundBtn"
+          type="button"
+          aria-label="تبديل الصوت"
+          class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-extrabold flex items-center gap-1.5 transition"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundText" class="hidden md:inline">الصوت</span>
+        </button>
+
+        <button
+          id="exitMatchBtn"
+          type="button"
+          class="hidden px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-extrabold transition"
+        >
+          خروج
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== SCREEN 1: HOME / CREATE OR JOIN ROOM ==================== -->
+    <section id="homeSection" class="space-y-6 animate-pop">
+      <!-- Hero -->
+      <div class="glass-box neon-card rounded-3xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+            🚀 غرف لعب أونلاين • قدرات مساعدة • تفاعلات حية
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            تحدّى أصحابك في <span class="text-cyan-300">الأسئلة العامة</span> والسرعة تحسم!
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            أنشئ غرفة بكود من 5 أحرف أو انضم لغرفة صاحبك. استخدم بطاقات المساعدة بذكاء (<strong class="text-cyan-300">حذف إجابتين</strong>، <strong class="text-amber-300">مضاعفة النقاط 2x</strong>، <strong class="text-emerald-300">+5 ثوانٍ</strong>) واكسب أعلى المراكز!
+          </p>
+        </div>
+
+        <div class="glass-box rounded-2xl p-4 border border-white/10 lg:w-80 shrink-0 space-y-2 text-xs">
+          <div class="font-black text-amber-300 flex items-center justify-between">
+            <span>حالة سيرفر الأونلاين</span>
+            <span id="syncModeTag" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">جاري الفحص...</span>
+          </div>
+          <p id="syncModeDesc" class="text-slate-300 leading-relaxed">
+            يتم التحقق من الاتصال الفعلي بـ Firebase Realtime Database...
+          </p>
+        </div>
+      </div>
+
+      <!-- Create vs Join Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Nickname & Avatar + Room Actions -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Player Profile Card -->
+          <div class="glass-box rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="text-base sm:text-lg font-black text-cyan-300 flex items-center gap-2 border-b border-white/10 pb-3">
+              <span>🪪</span> بياناتك كمتسابق
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+              <div class="sm:col-span-7">
+                <label for="nicknameInput" class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">
+                  اسمك المستعار (Nickname)
+                </label>
+                <input
+                  id="nicknameInput"
+                  type="text"
+                  maxlength="18"
+                  placeholder="مثال: أحمد، سارة، يوسف..."
+                  class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-white/15 focus:border-cyan-400 focus:outline-none text-white font-extrabold placeholder:text-slate-500"
+                />
+              </div>
+
+              <div class="sm:col-span-5">
+                <span class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">اختر رمزك</span>
+                <div id="avatarSelector" class="flex items-center justify-between gap-1 bg-slate-950/80 p-1.5 rounded-2xl border border-white/10"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Create Room vs Join Room Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Create Room -->
+            <div class="glass-box rounded-3xl p-5 border border-cyan-400/25 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                    إنشاء غرفة جديدة
+                  </span>
+                  <span class="text-xl">👑</span>
+                </div>
+                <h4 class="text-lg font-black text-white">ابدأ غرفة وادعُ أصحابك</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  سيتم توليد كود غرفة من 5 أحرف ورابط دعوة مباشر لتشاركه مع أصحابك قبل بدء التحدي.
+                </p>
+              </div>
+
+              <button
+                id="createRoomBtn"
+                type="button"
+                class="w-full py-3.5 rounded-2xl btn-neon text-white font-black text-sm sm:text-base cursor-pointer"
+              >
+                إنشاء غرفة الآن ⚡
+              </button>
+            </div>
+
+            <!-- Join Existing Room -->
+            <div class="glass-box rounded-3xl p-5 border border-purple-400/25 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                    انضمام لغرفة
+                  </span>
+                  <span class="text-xl">🎟️</span>
+                </div>
+                <h4 class="text-lg font-black text-white">ادخل بكود من 5 أحرف</h4>
+                <div>
+                  <label for="joinCodeInput" class="block text-xs font-bold text-slate-300 mb-1">كود الغرفة</label>
+                  <input
+                    id="joinCodeInput"
+                    type="text"
+                    maxlength="5"
+                    dir="ltr"
+                    placeholder="A7K9M"
+                    class="w-full px-4 py-2.5 rounded-2xl bg-slate-950 border border-purple-400/35 focus:border-purple-400 focus:outline-none font-mono text-center text-lg font-black tracking-[0.25em] uppercase text-purple-200"
+                  />
+                </div>
+              </div>
+
+              <button
+                id="joinRoomBtn"
+                type="button"
+                class="w-full py-3.5 rounded-2xl bg-purple-500 hover:bg-purple-400 text-slate-950 font-black text-sm sm:text-base transition cursor-pointer"
+              >
+                انضمام إلى الغرفة 🚀
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Room Pack & Round Settings -->
+        <div class="lg:col-span-5">
+          <div class="glass-box rounded-3xl p-5 sm:p-6 space-y-5">
+            <h3 class="text-base sm:text-lg font-black text-pink-300 flex items-center gap-2 border-b border-white/10 pb-3">
+              <span>🎛️</span> إعدادات حزمة الأسئلة والجولة
+            </h3>
+
+            <div>
+              <label for="packSelect" class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">
+                نوع الأسئلة العامة (بدون مواد دراسية)
+              </label>
+              <select
+                id="packSelect"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-white/15 focus:border-cyan-400 focus:outline-none text-white font-extrabold text-sm"
+              >
+                <option value="all">🌟 كوكتيل معلومات عامة (60 سؤال ممتع للجميع)</option>
+                <option value="general_fun">💡 ثقافة ومعلومات عامة خفيفة</option>
+                <option value="world_nature">🌍 دول ومعالم وطبيعة</option>
+                <option value="riddles_smart">🧠 ألغاز وذكاء وسرعة بديهة</option>
+                <option value="sports_tech">⚽ رياضة وتكنولوجيا يومية</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-2">عدد أسئلة الجولة</span>
+              <div class="grid grid-cols-4 gap-2" id="lengthButtons">
+                <button type="button" data-len="5" class="len-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-slate-950 border-white/10 text-slate-300 transition">5 أسئلة</button>
+                <button type="button" data-len="10" class="len-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-cyan-500/20 border-cyan-400 text-cyan-200 transition">10 أسئلة</button>
+                <button type="button" data-len="15" class="len-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-slate-950 border-white/10 text-slate-300 transition">15 سؤال</button>
+                <button type="button" data-len="20" class="len-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-slate-950 border-white/10 text-slate-300 transition">20 سؤال</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-2">وقت كل سؤال</span>
+              <div class="grid grid-cols-3 gap-2.5" id="timeButtons">
+                <button type="button" data-sec="10" class="sec-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-slate-950 border-white/10 text-slate-300 transition">10 ثوانٍ ⚡</button>
+                <button type="button" data-sec="15" class="sec-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-purple-500/20 border-purple-400 text-purple-200 transition">15 ثانية</button>
+                <button type="button" data-sec="20" class="sec-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border bg-slate-950 border-white/10 text-slate-300 transition">20 ثانية</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-950/80 border border-white/10">
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-white">خلط ترتيب الأسئلة والخيارات</div>
+                <div class="text-[11px] text-slate-400">توزيع عشوائي في كل جولة</div>
+              </div>
+              <input id="shuffleToggle" type="checkbox" checked class="w-5 h-5 accent-cyan-400 rounded cursor-pointer" />
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-3.5 text-xs text-slate-300 space-y-1">
+              <div class="font-black text-amber-300">🃏 بطاقات المساعدة (مرة واحدة في الجولة):</div>
+              <p>• <strong class="text-cyan-300">حذف إجابتين (50:50)</strong> • <strong class="text-amber-300">مضاعفة النقاط (2x)</strong> • <strong class="text-emerald-300">وقت إضافي (+5 ثوانٍ)</strong></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: WAITING LOBBY ==================== -->
+    <section id="lobbySection" class="hidden space-y-6 animate-pop">
+      <div class="glass-box neon-card rounded-3xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5">
+              ● غرفة الانتظار متصلة
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">غرفة التحدي جاهزة</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">شارك كود الغرفة أو رابط الدعوة مع أصحابك لينضموا قبل بدء الجولة</p>
+          </div>
+
+          <!-- Room Code & Invite Copy -->
+          <div class="flex flex-wrap items-center gap-2.5 bg-slate-950/90 p-3 rounded-2xl border border-cyan-400/35">
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold">كود الغرفة</div>
+              <div id="lobbyRoomCodeDisplay" class="text-2xl font-mono font-black tracking-[0.25em] text-cyan-300">-----</div>
+            </div>
+            <button
+              id="copyCodeBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black transition"
+            >
+              📋 نسخ الكود
+            </button>
+            <button
+              id="copyInviteLinkBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-xs font-black transition"
+            >
+              🔗 نسخ رابط الدعوة
+            </button>
+          </div>
+        </div>
+
+        <!-- Match Summary Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">الحزمة</div>
+            <div id="lobbyPackLabel" class="font-black text-white mt-0.5">معلومات عامة</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">عدد الأسئلة</div>
+            <div id="lobbyCountLabel" class="font-black text-cyan-300 mt-0.5">10 أسئلة</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">وقت السؤال</div>
+            <div id="lobbyTimerLabel" class="font-black text-purple-300 mt-0.5">15 ثانية</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">اللاعبون المتصلون</div>
+            <div id="lobbyPlayersCount" class="font-black text-emerald-300 mt-0.5">0 لاعب</div>
+          </div>
+        </div>
+
+        <!-- Connected Players Grid -->
+        <div class="space-y-3">
+          <h3 class="text-sm sm:text-base font-black text-slate-200">المتسابقون في الغرفة:</h3>
+          <div id="lobbyPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Lobby Quick Emoji Bar + Start Match -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400 font-bold">تفاعل سريع:</span>
+            <div class="flex items-center gap-1.5" id="lobbyEmojiBar">
+              <button type="button" data-emoji="🔥" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition">🔥</button>
+              <button type="button" data-emoji="👏" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition">👏</button>
+              <button type="button" data-emoji="😂" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition">😂</button>
+              <button type="button" data-emoji="⚡" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition">⚡</button>
+            </div>
+          </div>
+
+          <button
+            id="startSyncedMatchBtn"
+            type="button"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-neon text-white font-black text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>ابدأ السباق الآن</span>
+            <span>🏁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: LIVE SYNCED GAMEPLAY ==================== -->
+    <section id="playSection" class="hidden space-y-5 animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Main Question Stage -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="glass-box rounded-3xl p-4 sm:p-6 space-y-5">
+
+            <!-- Header: Q Index, Category, Synced Timer -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="qIndexBadge" class="px-3 py-1 rounded-xl bg-slate-800 border border-white/10 text-xs sm:text-sm font-black text-cyan-300">
+                  سؤال 1 / 10
+                </span>
+                <span id="qCatBadge" class="px-3 py-1 rounded-xl bg-purple-500/15 border border-purple-400/30 text-xs sm:text-sm font-bold text-purple-200">
+                  معلومات عامة
+                </span>
+                <span id="activeDoubleBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-black text-amber-300">
+                  ✨ مضاعفة 2x مفعّلة
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-bold">الوقت المتبقي:</span>
+                <div id="qTimerDisplay" class="min-w-[68px] text-center px-3 py-1.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-black text-lg sm:text-xl tabular-nums">
+                  15s
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer Bar -->
+            <div class="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-white/5">
+              <div id="qTimerBar" class="h-full w-full bg-gradient-to-l from-cyan-400 via-purple-500 to-pink-500 transition-all duration-100"></div>
+            </div>
+
+            <!-- Power-Ups Tactical Bar -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+              <button
+                id="pu5050Btn"
+                type="button"
+                class="p-2.5 sm:p-3 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/35 text-cyan-200 text-xs font-black flex flex-col sm:flex-row items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span class="text-base">✂️</span>
+                <span>حذف إجابتين</span>
+              </button>
+
+              <button
+                id="puDoubleBtn"
+                type="button"
+                class="p-2.5 sm:p-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-black flex flex-col sm:flex-row items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span class="text-base">✨</span>
+                <span>نقاط مضاعفة 2x</span>
+              </button>
+
+              <button
+                id="puTimeBtn"
+                type="button"
+                class="p-2.5 sm:p-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-black flex flex-col sm:flex-row items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span class="text-base">⏳</span>
+                <span>+5 ثوانٍ لي</span>
+              </button>
+            </div>
+
+            <!-- Question Prompt -->
+            <div class="py-1">
+              <h2 id="qPromptText" class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug">
+                جاري تحميل السؤال...
+              </h2>
+            </div>
+
+            <!-- 4 Multiple Choice Options -->
+            <div id="qChoicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+            <!-- Answer / Speed Result Banner -->
+            <div id="qResultBanner" class="hidden rounded-2xl p-4 border">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="qResultTitle" class="font-black text-base sm:text-lg"></div>
+                <div id="qResultScorePill" class="font-black text-xs sm:text-sm px-3 py-1 rounded-xl"></div>
+              </div>
+              <p id="qResultInfo" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+            </div>
+
+            <!-- Next Question Controls -->
+            <div id="qNextControls" class="hidden pt-2 flex flex-wrap items-center justify-between gap-3">
+              <span id="qAutoNextLabel" class="text-xs text-slate-400"></span>
+              <button
+                id="qNextBtn"
+                type="button"
+                class="px-6 py-3 rounded-2xl btn-neon text-white font-black text-sm sm:text-base flex items-center gap-2 cursor-pointer"
+              >
+                <span id="qNextBtnText">السؤال التالي</span>
+                <span>⬅️</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Live Leaderboard & Emoji Reactions Sidebar -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="glass-box rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
+                <span>🏆</span> ترتيب المراكز المباشر
+              </h3>
+              <span id="answeredCountTag" class="text-xs font-bold text-cyan-300">0 أجابوا</span>
+            </div>
+
+            <div id="liveStandingsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Live Room Emoji Reactions -->
+          <div class="glass-box rounded-3xl p-4 space-y-2.5">
+            <div class="text-xs font-black text-slate-300 flex items-center justify-between">
+              <span>💬 ابعث تفاعلاً للغرفة:</span>
+              <span class="text-[11px] text-slate-400">يظهر للجميع فوراً</span>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" data-emoji="🔥" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90">🔥</button>
+              <button type="button" data-emoji="👏" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90">👏</button>
+              <button type="button" data-emoji="😂" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90">😂</button>
+              <button type="button" data-emoji="😱" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90">😱</button>
+              <button type="button" data-emoji="⚡" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90">⚡</button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: FINAL PODIUM ==================== -->
+    <section id="podiumSection" class="hidden space-y-6 animate-pop">
+      <div class="glass-box neon-card rounded-3xl p-5 sm:p-8 text-center space-y-6">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
+            🎊 انتهى السباق بنجاح!
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">منصة التتويج والمراكز النهائية</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">الترتيب النهائي والأوسمة الخاصة بأسرع وأدق المتسابقين</p>
+        </div>
+
+        <!-- Special Achievement Badges -->
+        <div id="specialBadgesStrip" class="flex flex-wrap items-center justify-center gap-3"></div>
+
+        <!-- Top 3 Podium -->
+        <div id="podiumTopThree" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-2"></div>
+
+        <!-- Full Standings Table -->
+        <div class="text-right pt-2">
+          <h3 class="text-base sm:text-lg font-black text-cyan-300 mb-3">📋 جدول الترتيب والإحصائيات التفصيلية</h3>
+          <div class="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/75">
+            <table class="w-full text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-400">
+                  <th class="py-3 px-4 text-right">المركز</th>
+                  <th class="py-3 px-4 text-right">المتسابق</th>
+                  <th class="py-3 px-4 text-center">إجابات صحيحة</th>
+                  <th class="py-3 px-4 text-center">أسرع إجابة ⏱️</th>
+                  <th class="py-3 px-4 text-center">مرات «الأسرع ⚡»</th>
+                  <th class="py-3 px-4 text-left">النقاط</th>
+                </tr>
+              </thead>
+              <tbody id="podiumTableBody" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            id="replayMatchBtn"
+            type="button"
+            class="px-7 py-3.5 rounded-2xl btn-neon text-white font-black text-sm sm:text-base cursor-pointer"
+          >
+            🔄 جولة جديدة بنفس الغرفة
+          </button>
+          <button
+            id="returnHomeBtn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-200 font-extrabold text-sm sm:text-base transition cursor-pointer"
+          >
+            🏠 الصفحة الرئيسية
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    // ==================== DEFAULT FIREBASE CONFIG (questions-9dd1d) ====================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBvuEaLHpDpZmPVWEDoFpJTGNsC2G6e5hY",
+      authDomain: "questions-9dd1d.firebaseapp.com",
+      databaseURL: "https://questions-9dd1d-default-rtdb.firebaseio.com",
+      projectId: "questions-9dd1d",
+      storageBucket: "questions-9dd1d.firebasestorage.app",
+      messagingSenderId: "396097754877",
+      appId: "1:396097754877:web:60cc378f4bcab4d7bcd094",
+      measurementId: "G-HXSQT5VH7G"
+    };
+
+    // ==================== 60 FUN GENERAL KNOWLEDGE QUESTIONS ====================
+    const QUESTIONS = [
+      // ثقافة ومعلومات عامة خفيفة (general_fun)
+      {
+        id: "g1",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو الشيء الذي كلما أخذت منه كبر؟",
+        options: ["الحفرة", "العمر", "البالون", "الظل"],
+        correctIndex: 0,
+        fact: "الحفرة كلما أخذت منها تراباً زاد حجمها وكبرت!"
+      },
+      {
+        id: "g2",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "كم عدد ألوان قوس قزح الأساسية؟",
+        options: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"],
+        correctIndex: 2,
+        fact: "يتكون قوس قزح من 7 ألوان تبدأ بالأحمر وتنتهي بالبنفسجي."
+      },
+      {
+        id: "g3",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو الحيوان الذي يُلقب بـ «سفينة الصحراء»؟",
+        options: ["الحصان", "الجمل", "النعامة", "الغزال"],
+        correctIndex: 1,
+        fact: "يُلقب الجمل بسفينة الصحراء لقدرته المذهلة على تحمل العطش والسير في الرمال."
+      },
+      {
+        id: "g4",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "كم عدد قلوب الأخطبوط؟",
+        options: ["قلب واحد", "قلبان", "3 قلوب", "4 قلوب"],
+        correctIndex: 2,
+        fact: "يمتلك الأخطبوط 3 قلوب، اثنان لضخ الدم للخياشيم وواحد لباقي الجسم."
+      },
+      {
+        id: "g5",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو الطائر الذي يستطيع الطيران إلى الخلف؟",
+        options: ["النسر", "الطنان", "الببغاء", "الحمامة"],
+        correctIndex: 1,
+        fact: "طائر الطنان هو الطائر الوحيد القادر على الطيران للخلف والثبات في الهواء."
+      },
+      {
+        id: "g6",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هي المادة الغذائية الطبيعية التي لا تفسد أبداً مهما طال الزمن؟",
+        options: ["الأرز", "العسل الطبيعي", "زيت الزيتون", "الملح"],
+        correctIndex: 1,
+        fact: "العسل الطبيعي لا يفسد بفضل انخفاض رطوبته وطبيعته الحمضية."
+      },
+      {
+        id: "g7",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو لون لسان الزرافة؟",
+        options: ["وردي", "أزرق مائل للأسود", "أحمر فاتح", "أصفر"],
+        correctIndex: 1,
+        fact: "لسان الزرافة طويل جداً ولونه أزرق داكن ليحميها من حروق الشمس أثناء الأكل."
+      },
+      {
+        id: "g8",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "أي حيوان لا يستطيع القفز إطلاقاً؟",
+        options: ["الفيل", "الكنغر", "الضفدع", "الأرنب"],
+        correctIndex: 0,
+        fact: "الفيل هو الحيوان الثديي الوحيد الذي لا يستطيع القفز بسبب وزنه وبنية أقدامه."
+      },
+      {
+        id: "g9",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو أكبر حيوان على وجه الأرض حالياً؟",
+        options: ["الفيل الأفريقي", "الحوت الأزرق", "القرش الأبيض", "الزرافة"],
+        correctIndex: 1,
+        fact: "الحوت الأزرق هو أضخم كائن حي معروف عاش على الأرض."
+      },
+      {
+        id: "g10",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "كم عدد أيام السنة الكبيسة؟",
+        options: ["364 يوماً", "365 يوماً", "366 يوماً", "360 يوماً"],
+        correctIndex: 2,
+        fact: "تأتي السنة الكبيسة كل 4 سنوات ويكون شهر فبراير فيها 29 يوماً."
+      },
+      {
+        id: "g11",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو المشروب الأكثر استهلاكاً في العالم بعد الماء؟",
+        options: ["القهوة", "الشاي", "العصير", "الحليب"],
+        correctIndex: 1,
+        fact: "يُعد الشاي المشروب الأكثر شعبية واستهلاكاً في العالم بعد الماء مباشرة."
+      },
+      {
+        id: "g12",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو أسرع طائر في العالم عند الانقضاض؟",
+        options: ["صقر الشاهين", "النعامة", "العقاب", "البوم"],
+        correctIndex: 0,
+        fact: "تتجاوز سرعة صقر الشاهين 320 كم/ساعة أثناء انقضاضه في الجو."
+      },
+      {
+        id: "g13",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "أي فاكهة تُعرف بلقب «ملك الفواكه» في جنوب شرق آسيا؟",
+        options: ["المانجو", "الدوريان", "الأناناس", "الكيوي"],
+        correctIndex: 1,
+        fact: "فاكهة الدوريان معروفة بلقب ملك الفواكه ولها رائحة مميزة جداً."
+      },
+      {
+        id: "g14",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "كم عدد أرجل العنكبوت؟",
+        options: ["6 أرجل", "8 أرجل", "10 أرجل", "12 رجلاً"],
+        correctIndex: 1,
+        fact: "تمتلك العناكب 8 أرجل، بينما تمتلك الحشرات 6 أرجل."
+      },
+      {
+        id: "g15",
+        category: "general_fun",
+        categoryLabel: "معلومات عامة",
+        question: "ما هو الصوت الذي يصدره الضفدع؟",
+        options: ["نقيق", "صهيل", "فحيح", "هديل"],
+        correctIndex: 0,
+        fact: "يُسمى صوت الضفدع في اللغة العربية نقيقاً."
+      },
+
+      // دول ومعالم وطبيعة (world_nature)
+      {
+        id: "w1",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "في أي دولة يقع برج إيفل الشهير؟",
+        options: ["إيطاليا", "فرنسا", "إسبانيا", "ألمانيا"],
+        correctIndex: 1,
+        fact: "يقع برج إيفل في قلب العاصمة الفرنسية باريس."
+      },
+      {
+        id: "w2",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي أكبر دولة عربية من حيث المساحة؟",
+        options: ["مصر", "الجزائر", "السعودية", "المغرب"],
+        correctIndex: 1,
+        fact: "الجزائر هي أكبر دولة عربية وأفريقية من حيث المساحة."
+      },
+      {
+        id: "w3",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي الدولة التي تشتهر بصناعة البيتزا والباستا وبرج بيزا المائل؟",
+        options: ["اليونان", "إيطاليا", "تركيا", "البرتغال"],
+        correctIndex: 1,
+        fact: "إيطاليا هي موطن البيتزا والباستا ويقع فيها برج بيزا المائل."
+      },
+      {
+        id: "w4",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "أي مدينة عربية تُلقب بـ «عروس البحر الأحمر»؟",
+        options: ["الإسكندرية", "جدة", "العقبة", "بورتسودان"],
+        correctIndex: 1,
+        fact: "تُلقب مدينة جدة السعودية بعروس البحر الأحمر."
+      },
+      {
+        id: "w5",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي عاصمة دولة الإمارات العربية المتحدة؟",
+        options: ["دبي", "أبوظبي", "الشارقة", "عجمان"],
+        correctIndex: 1,
+        fact: "أبوظبي هي العاصمة الرسمية لدولة الإمارات العربية المتحدة."
+      },
+      {
+        id: "w6",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "في أي دولة يقع تمثال الحرية؟",
+        options: ["كندا", "الولايات المتحدة", "بريطانيا", "أستراليا"],
+        correctIndex: 1,
+        fact: "يقع تمثال الحرية في مدينة نيويورك بالولايات المتحدة الأمريكية."
+      },
+      {
+        id: "w7",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي عملة دولة اليابان؟",
+        options: ["الدولار", "الين", "اليورو", "الريال"],
+        correctIndex: 1,
+        fact: "الين الياباني هو العملة الرسمية لليابان."
+      },
+      {
+        id: "w8",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "أين تقع أهرامات الجيزة الشهيرة؟",
+        options: ["الأردن", "مصر", "العراق", "تونس"],
+        correctIndex: 1,
+        fact: "تقع أهرامات الجيزة وأبو الهول في محافظة الجيزة بمصر."
+      },
+      {
+        id: "w9",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي الدولة التي يُطلق عليها «بلاد الرافدين»؟",
+        options: ["سوريا", "العراق", "لبنان", "اليمن"],
+        correctIndex: 1,
+        fact: "يُلقب العراق ببلاد الرافدين نسبة إلى نهري دجلة والفرات."
+      },
+      {
+        id: "w10",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي المدينة التي لا تنام وتُعرف بلقب «التفاحة الكبيرة»؟",
+        options: ["لندن", "نيويورك", "طوكيو", "دبي"],
+        correctIndex: 1,
+        fact: "تُعرف مدينة نيويورك بلقب التفاحة الكبيرة والمدينة التي لا تنام."
+      },
+      {
+        id: "w11",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "في أي دولة تقع مدينة البتراء الأثرية الوردية؟",
+        options: ["فلسطين", "الأردن", "عُمان", "المغرب"],
+        correctIndex: 1,
+        fact: "البتراء مدينة أثرية منحوتة في الصخر تقع جنوب الأردن."
+      },
+      {
+        id: "w12",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هي أكبر قارة في العالم من حيث المساحة وعدد السكان؟",
+        options: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"],
+        correctIndex: 1,
+        fact: "تُعد قارة آسيا أكبر قارات العالم مساحة وسكاناً."
+      },
+      {
+        id: "w13",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "ما هو أطول نهر في العالم؟",
+        options: ["نهر النيل", "نهر الأمازون", "نهر الفرات", "نهر الدانوب"],
+        correctIndex: 0,
+        fact: "يمر نهر النيل عبر 11 دولة أفريقية ويُعد أطول أنهار العالم."
+      },
+      {
+        id: "w14",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "أي دولة تشتهر بحيوان الكنغر والكوالا؟",
+        options: ["البرازيل", "أستراليا", "الهند", "جنوب أفريقيا"],
+        correctIndex: 1,
+        fact: "تُعد أستراليا الموطن الأصلي للكنغر والكوالا."
+      },
+      {
+        id: "w15",
+        category: "world_nature",
+        categoryLabel: "دول ومعالم",
+        question: "في أي دولة يقع برج خليفة أطول برج في العالم؟",
+        options: ["قطر", "الإمارات", "السعودية", "الكويت"],
+        correctIndex: 1,
+        fact: "يقع برج خليفة في مدينة دبي بدولة الإمارات ويبلغ ارتفاعه 828 متراً."
+      },
+
+      // ألغاز وذكاء وسرعة بديهة (riddles_smart)
+      {
+        id: "r1",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟",
+        options: ["السحاب", "الساعة", "النهر", "الهواء"],
+        correctIndex: 0,
+        fact: "السحاب يمشي في السماء بلا أرجل ويمطر كأنه يبكي بلا عيون."
+      },
+      {
+        id: "r2",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يكتب ولا يقرأ؟",
+        options: ["الكتاب", "القلم", "الهاتف", "السبورة"],
+        correctIndex: 1,
+        fact: "القلم يكتب كل شيء لكنه بالطبع لا يقرأ!"
+      },
+      {
+        id: "r3",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "أيهما أثقل: كيلو من الحديد أم كيلو من القطن؟",
+        options: ["كيلو الحديد", "كيلو القطن", "متساويان في الوزن", "حسب الحجم"],
+        correctIndex: 2,
+        fact: "كلاهما يزن 1 كيلوغرام بالضبط، الفرق فقط في الحجم!"
+      },
+      {
+        id: "r4",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي كلما زاد نقص؟",
+        options: ["المال", "العمر", "العلم", "الوقت"],
+        correctIndex: 1,
+        fact: "العمر كلما زادت سنواته نقص ما تبقى منه."
+      },
+      {
+        id: "r5",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي له أسنان ولا يعض؟",
+        options: ["المشط", "المنشار", "المفتاح", "الكلب"],
+        correctIndex: 0,
+        fact: "المشط له أسنان كثيرة نرتب بها الشعر ولا يعض."
+      },
+      {
+        id: "r6",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يدخل مبلولاً ويخرج ناشفاً؟",
+        options: ["الخبز في الفرن", "المنديل", "السمك", "المطر"],
+        correctIndex: 0,
+        fact: "عجين الخبز يدخل الفرن رطباً ويخرج خبزاً جافاً ولذيذاً."
+      },
+      {
+        id: "r7",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "إذا كنت في سباق وتجاوزت المتسابق الثاني، فما هو ترتيبك الآن؟",
+        options: ["الأول", "الثاني", "الثالث", "الرابع"],
+        correctIndex: 1,
+        fact: "عندما تتجاوز صاحب المركز الثاني تصبح أنت في المركز الثاني!"
+      },
+      {
+        id: "r8",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يرى كل شيء وليس له عيون؟",
+        options: ["المرآة", "الكاميرا", "الشمس", "القمر"],
+        correctIndex: 0,
+        fact: "المرآة تعكس كل ما أمامها دون أن تمتلك عيوناً."
+      },
+      {
+        id: "r9",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "كم شهراً في السنة يحتوي على 28 يوماً؟",
+        options: ["شهر واحد فقط", "6 أشهر", "12 شهراً (كل الشهور)", "لا يوجد"],
+        correctIndex: 2,
+        fact: "كل شهور السنة الـ 12 تحتوي على 28 يوماً على الأقل!"
+      },
+      {
+        id: "r10",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الباب الذي لا يمكن فتحه أبداً؟",
+        options: ["الباب المفتوح", "الباب الحديدي", "الباب السري", "باب الخزنة"],
+        correctIndex: 0,
+        fact: "الباب المفتوح بالفعل لا يمكن فتحه لأنه مفتوح!"
+      },
+      {
+        id: "r11",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يكسر بمجرد أن تنطق اسمه؟",
+        options: ["الزجاج", "الصمت", "الوعد", "السر"],
+        correctIndex: 1,
+        fact: "الصمت ينكسر فور أن تتكلم أو تنطق بأي كلمة."
+      },
+      {
+        id: "r12",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يسير أمامك ولا تراه؟",
+        options: ["الظل", "المستقبل", "الهواء", "الوقت"],
+        correctIndex: 1,
+        fact: "المستقبل دائماً أمامنا ولا يمكننا رؤيته."
+      },
+      {
+        id: "r13",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو البيت الذي ليس له أبواب ولا نوافذ؟",
+        options: ["بيت الشعر", "بيت العنكبوت", "بيت النمل", "الخيمة"],
+        correctIndex: 0,
+        fact: "بيت الشعر هو سطر من القصيدة وليس له أبواب أو نوافذ."
+      },
+      {
+        id: "r14",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي إذا وضعته في الثلاجة لا يبرد؟",
+        options: ["الفلفل الحار", "الماء", "الحديد", "الزيت"],
+        correctIndex: 0,
+        fact: "الفلفل الحار يبقى حاراً بطعمه حتى داخل الثلاجة!"
+      },
+      {
+        id: "r15",
+        category: "riddles_smart",
+        categoryLabel: "ألغاز وذكاء",
+        question: "ما هو الشيء الذي يجري ولا يستطيع المشي؟",
+        options: ["الماء", "الحصان", "السيارة", "القطار"],
+        correctIndex: 0,
+        fact: "نقول «الماء يجري» في النهر لكنه لا يمشي بأقدام."
+      },
+
+      // رياضة وتكنولوجيا يومية (sports_tech)
+      {
+        id: "s1",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "كم عدد لاعبي فريق كرة القدم الأساسيين داخل الملعب؟",
+        options: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"],
+        correctIndex: 2,
+        fact: "يلعب كل فريق بـ 11 لاعباً أساسياً بينهم حارس المرمى."
+      },
+      {
+        id: "s2",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "كم مدة شوطي مباراة كرة القدم الأصليين بدون وقت بدل ضائع؟",
+        options: ["60 دقيقة", "80 دقيقة", "90 دقيقة", "100 دقيقة"],
+        correctIndex: 2,
+        fact: "تتكون مباراة كرة القدم من شوطين كل شوط 45 دقيقة بإجمالي 90 دقيقة."
+      },
+      {
+        id: "s3",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "أي منتخب فاز بكأس العالم لكرة القدم 2022 في قطر؟",
+        options: ["فرنسا", "الأرجنتين", "البرازيل", "المغرب"],
+        correctIndex: 1,
+        fact: "تُوج منتخب الأرجنتين بقيادة ميسي بكأس العالم 2022 في قطر."
+      },
+      {
+        id: "s4",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ما هو اللون الذي يطرد اللاعب مباشرة في كرة القدم؟",
+        options: ["الأصفر", "الأحمر", "الأزرق", "الأخضر"],
+        correctIndex: 1,
+        fact: "البطاقة الحمراء تعني طرد اللاعب مباشرة من الملعب."
+      },
+      {
+        id: "s5",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "كم عدد حلقات شعار الألعاب الأولمبية؟",
+        options: ["4 حلقات", "5 حلقات", "6 حلقات", "7 حلقات"],
+        correctIndex: 1,
+        fact: "يتكون شعار الأولمبياد من 5 حلقات متداخلة تمثل قارات العالم."
+      },
+      {
+        id: "s6",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ما اسم الشركة التي طوّرت نظام التشغيل أندرويد (Android)؟",
+        options: ["آبل", "جوجل", "مايكروسوفت", "سامسونج"],
+        correctIndex: 1,
+        fact: "تُطور شركة جوجل نظام أندرويد الشهير للهواتف الذكية."
+      },
+      {
+        id: "s7",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ماذا يعني اختصار Wi-Fi الذي نستخدمه يومياً للاتصال بالإنترنت؟",
+        options: ["شبكة لاسلكية", "كابل أرضي", "بلوتوث سريع", "قمر صناعي"],
+        correctIndex: 0,
+        fact: "تقنية الواي فاي تتيح الاتصال بالإنترنت لاسلكياً عبر موجات الراديو."
+      },
+      {
+        id: "s8",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ما هو التطبيق الشهير الذي يتميز بأيقونة طائر أزرق سابقاً وحرف X حالياً؟",
+        options: ["إنستغرام", "تويتر (X)", "سناب شات", "تيليجرام"],
+        correctIndex: 1,
+        fact: "منصة تويتر تحولت إلى اسم وشعار X."
+      },
+      {
+        id: "s9",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "في رياضة كرة السلة، كم نقطة تُحتسب للرمية من خارج القوس؟",
+        options: ["نقطة واحدة", "نقطتان", "3 نقاط", "4 نقاط"],
+        correctIndex: 2,
+        fact: "تُسمى الرمية الثلاثية وتمنح الفريق 3 نقاط."
+      },
+      {
+        id: "s10",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "كم عدد مربعات رقعة الشطرنج؟",
+        options: ["32 مربعاً", "48 مربعاً", "64 مربعاً", "100 مربع"],
+        correctIndex: 2,
+        fact: "رقعة الشطرنج تتكون من 64 مربعاً مقسمة بالتساوي بين الأبيض والأسود."
+      },
+      {
+        id: "s11",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ما هي الشركة المصنعة لهواتف آيفون (iPhone)؟",
+        options: ["سامسونج", "آبل (Apple)", "هواوي", "سوني"],
+        correctIndex: 1,
+        fact: "تنتج شركة آبل الأمريكية هواتف آيفون وأجهزة ماك."
+      },
+      {
+        id: "s12",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ما هو الاختصار الشائع لزر التراجع في لوحة مفاتيح الكمبيوتر؟",
+        options: ["Ctrl + C", "Ctrl + V", "Ctrl + Z", "Ctrl + S"],
+        correctIndex: 2,
+        fact: "الضغط على Ctrl + Z يتراجع عن آخر خطوة قمت بها."
+      },
+      {
+        id: "s13",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "أي دولة فازت بأكبر عدد من بطولات كأس العالم لكرة القدم في التاريخ؟",
+        options: ["ألمانيا", "إيطاليا", "البرازيل", "الأرجنتين"],
+        correctIndex: 2,
+        fact: "تتصدر البرازيل قائمة أبطال العالم برصيد 5 كؤوس."
+      },
+      {
+        id: "s14",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "ما اسم المساعد الصوتي الذكي الخاص بشركة آبل؟",
+        options: ["أليكسا", "سيري (Siri)", "كورتانا", "بيكسبي"],
+        correctIndex: 1,
+        fact: "سيري (Siri) هو المساعد الصوتي المدمج في أجهزة آبل."
+      },
+      {
+        id: "s15",
+        category: "sports_tech",
+        categoryLabel: "رياضة وتقنية",
+        question: "في أي رياضة نستخدم مصطلح «ضربة قاضية» (Knockout)؟",
+        options: ["التنس", "الملاكمة", "السباحة", "الجولف"],
+        correctIndex: 1,
+        fact: "الضربة القاضية هي إنهاء النزال في رياضة الملاكمة."
+      }
+    ];
+
+    // ==================== WEB AUDIO SOUND ENGINE ====================
+    const SoundEngine = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur, type = "sine", vol = 0.07, delay = 0) {
+        const c = getCtx();
+        if (!c) return;
+        const start = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          return enabled;
+        },
+        click() {
+          tone(680, 0.045, "sine", 0.05);
+        },
+        powerup() {
+          tone(587.33, 0.1, "triangle", 0.09, 0);
+          tone(880, 0.16, "triangle", 0.1, 0.07);
+        },
+        tick(urgent = false) {
+          tone(urgent ? 920 : 540, 0.06, "triangle", urgent ? 0.09 : 0.04);
+        },
+        correct() {
+          tone(523.25, 0.13, "triangle", 0.1, 0);
+          tone(659.25, 0.13, "triangle", 0.1, 0.08);
+          tone(783.99, 0.22, "sine", 0.11, 0.16);
+        },
+        wrong() {
+          tone(210, 0.16, "sawtooth", 0.07, 0);
+          tone(155, 0.24, "sawtooth", 0.07, 0.13);
+        },
+        fanfare() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            tone(f, i === 3 ? 0.42 : 0.14, "triangle", 0.1, i * 0.1);
+          });
+        }
+      };
+    })();
+
+    // ==================== CONSTANTS & STATE ====================
+    const AVATARS = ["🦁", "🦅", "🦊", "🐺", "⚡", "🎯"];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const STORAGE_KEY_FB = "speed_quiz_rtdb_config_v2";
+
+    const state = {
+      playerId: "u_" + Math.random().toString(36).slice(2, 9),
+      nickname: "",
+      avatar: "🦁",
+      roomCode: "",
+      isHost: false,
+      screen: "home",
+
+      pack: "all",
+      questionCount: 10,
+      secondsPerQuestion: 15,
+      shuffle: true,
+
+      // Tactical Power-ups (1 use per match)
+      powerups: {
+        used5050: false,
+        usedDouble: false,
+        usedExtraTime: false,
+        activeDoubleThisQ: false,
+        extraSecondsThisQ: 0,
+        hiddenOptionsThisQ: []
+      },
+
+      players: {},
+      match: {
+        status: "lobby",
+        questions: [],
+        currentIndex: 0,
+        questionStartedAt: 0,
+        secondsPerQuestion: 15,
+        answers: {},
+        fastestCorrectId: null
+      },
+
+      lastReactionId: "",
+      timerInterval: null,
+      autoNextTimeout: null,
+
+      // Firebase RTDB live state
+      transport: "checking", // 'firebase' | 'broadcast' | 'checking'
+      fbConnected: false,
+      fbDb: null,
+      fbMod: null,
+      fbRoomRef: null,
+      fbUnsub: null,
+      fbInfoUnsub: null,
+      bc: null
+    };
+
+    // ==================== DOM REFS ====================
+    const el = {
+      toastWrap: document.getElementById("toastWrap"),
+      toastBox: document.getElementById("toastBox"),
+      reactionStage: document.getElementById("reactionStage"),
+
+      firebaseModal: document.getElementById("firebaseModal"),
+      openFirebaseBtn: document.getElementById("openFirebaseBtn"),
+      liveStatusPillBtn: document.getElementById("liveStatusPillBtn"),
+      liveStatusDot: document.getElementById("liveStatusDot"),
+      liveStatusText: document.getElementById("liveStatusText"),
+      diagDot: document.getElementById("diagDot"),
+      diagStatusTitle: document.getElementById("diagStatusTitle"),
+      diagDetailText: document.getElementById("diagDetailText"),
+      runDiagTestBtn: document.getElementById("runDiagTestBtn"),
+      closeFirebaseModalBtn: document.getElementById("closeFirebaseModalBtn"),
+      cancelFirebaseModalBtn: document.getElementById("cancelFirebaseModalBtn"),
+      saveFirebaseModalBtn: document.getElementById("saveFirebaseModalBtn"),
+      resetDefaultFirebaseBtn: document.getElementById("resetDefaultFirebaseBtn"),
+      fbConfigTextarea: document.getElementById("fbConfigTextarea"),
+
+      brandHomeBtn: document.getElementById("brandHomeBtn"),
+      activeRoomPill: document.getElementById("activeRoomPill"),
+      activeRoomPillCode: document.getElementById("activeRoomPillCode"),
+      soundBtn: document.getElementById("soundBtn"),
+      soundIcon: document.getElementById("soundIcon"),
+      exitMatchBtn: document.getElementById("exitMatchBtn"),
+
+      homeSection: document.getElementById("homeSection"),
+      lobbySection: document.getElementById("lobbySection"),
+      playSection: document.getElementById("playSection"),
+      podiumSection: document.getElementById("podiumSection"),
+
+      syncModeTag: document.getElementById("syncModeTag"),
+      syncModeDesc: document.getElementById("syncModeDesc"),
+      nicknameInput: document.getElementById("nicknameInput"),
+      avatarSelector: document.getElementById("avatarSelector"),
+      createRoomBtn: document.getElementById("createRoomBtn"),
+      joinCodeInput: document.getElementById("joinCodeInput"),
+      joinRoomBtn: document.getElementById("joinRoomBtn"),
+
+      packSelect: document.getElementById("packSelect"),
+      lengthButtons: document.getElementById("lengthButtons"),
+      timeButtons: document.getElementById("timeButtons"),
+      shuffleToggle: document.getElementById("shuffleToggle"),
+
+      lobbyRoomCodeDisplay: document.getElementById("lobbyRoomCodeDisplay"),
+      copyCodeBtn: document.getElementById("copyCodeBtn"),
+      copyInviteLinkBtn: document.getElementById("copyInviteLinkBtn"),
+      lobbyPackLabel: document.getElementById("lobbyPackLabel"),
+      lobbyCountLabel: document.getElementById("lobbyCountLabel"),
+      lobbyTimerLabel: document.getElementById("lobbyTimerLabel"),
+      lobbyPlayersCount: document.getElementById("lobbyPlayersCount"),
+      lobbyPlayersGrid: document.getElementById("lobbyPlayersGrid"),
+      startSyncedMatchBtn: document.getElementById("startSyncedMatchBtn"),
+
+      qIndexBadge: document.getElementById("qIndexBadge"),
+      qCatBadge: document.getElementById("qCatBadge"),
+      activeDoubleBadge: document.getElementById("activeDoubleBadge"),
+      qTimerDisplay: document.getElementById("qTimerDisplay"),
+      qTimerBar: document.getElementById("qTimerBar"),
+      pu5050Btn: document.getElementById("pu5050Btn"),
+      puDoubleBtn: document.getElementById("puDoubleBtn"),
+      puTimeBtn: document.getElementById("puTimeBtn"),
+      qPromptText: document.getElementById("qPromptText"),
+      qChoicesGrid: document.getElementById("qChoicesGrid"),
+      qResultBanner: document.getElementById("qResultBanner"),
+      qResultTitle: document.getElementById("qResultTitle"),
+      qResultScorePill: document.getElementById("qResultScorePill"),
+      qResultInfo: document.getElementById("qResultInfo"),
+      qNextControls: document.getElementById("qNextControls"),
+      qAutoNextLabel: document.getElementById("qAutoNextLabel"),
+      qNextBtn: document.getElementById("qNextBtn"),
+      qNextBtnText: document.getElementById("qNextBtnText"),
+      answeredCountTag: document.getElementById("answeredCountTag"),
+      liveStandingsList: document.getElementById("liveStandingsList"),
+
+      specialBadgesStrip: document.getElementById("specialBadgesStrip"),
+      podiumTopThree: document.getElementById("podiumTopThree"),
+      podiumTableBody: document.getElementById("podiumTableBody"),
+      replayMatchBtn: document.getElementById("replayMatchBtn"),
+      returnHomeBtn: document.getElementById("returnHomeBtn")
+    };
+
+    // ==================== HELPERS ====================
+    let toastTimer = null;
+    function showToast(msg, variant = "info") {
+      clearTimeout(toastTimer);
+      el.toastBox.textContent = msg;
+      el.toastBox.className = "px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-2xl border backdrop-blur-md flex items-center gap-2 ";
+      if (variant === "error") {
+        el.toastBox.className += "bg-rose-950/95 text-rose-200 border-rose-500/50";
+      } else if (variant === "success") {
+        el.toastBox.className += "bg-emerald-950/95 text-emerald-200 border-emerald-500/50";
+      } else {
+        el.toastBox.className += "bg-slate-900/95 text-cyan-200 border-cyan-400/40";
+      }
+      el.toastWrap.classList.remove("hidden");
+      toastTimer = setTimeout(() => el.toastWrap.classList.add("hidden"), 2800);
+    }
+
+    function spawnFloatingEmoji(emoji, senderName = "") {
+      const wrap = document.createElement("div");
+      wrap.className = "floating-reaction flex flex-col items-center";
+      wrap.style.left = `${15 + Math.random() * 70}%`;
+      wrap.innerHTML = `
+        <span class="text-4xl sm:text-5xl drop-shadow-lg">${emoji}</span>
+        ${senderName ? `<span class="mt-1 px-2 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[10px] font-black text-cyan-200">${senderName}</span>` : ""}
+      `;
+      el.reactionStage.appendChild(wrap);
+      setTimeout(() => wrap.remove(), 2350);
+    }
+
+    function generateRoomCode() {
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 5; i++) {
+        code += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return code;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg, "success");
+    }
+
+    function clearLocalTimers() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      if (state.autoNextTimeout) {
+        clearTimeout(state.autoNextTimeout);
+        state.autoNextTimeout = null;
+      }
+    }
+
+    function setScreen(target) {
+      state.screen = target;
+      el.homeSection.classList.toggle("hidden", target !== "home");
+      el.lobbySection.classList.toggle("hidden", target !== "lobby");
+      el.playSection.classList.toggle("hidden", target !== "play");
+      el.podiumSection.classList.toggle("hidden", target !== "podium");
+
+      el.exitMatchBtn.classList.toggle("hidden", target === "home");
+      if (state.roomCode && target !== "home") {
+        el.activeRoomPill.classList.remove("hidden");
+        el.activeRoomPill.classList.add("flex");
+        el.activeRoomPillCode.textContent = state.roomCode;
+      } else {
+        el.activeRoomPill.classList.add("hidden");
+        el.activeRoomPill.classList.remove("flex");
+      }
+    }
+
+    function getPackArabicName(packKey) {
+      const map = {
+        all: "كوكتيل معلومات عامة (60 سؤال)",
+        general_fun: "ثقافة ومعلومات عامة خفيفة",
+        world_nature: "دول ومعالم وطبيعة",
+        riddles_smart: "ألغاز وذكاء وسرعة بديهة",
+        sports_tech: "رياضة وتكنولوجيا يومية"
+      };
+      return map[packKey] || "كوكتيل معلومات عامة";
+    }
+
+    function getSortedStandings() {
+      return Object.values(state.players).sort((a, b) => {
+        if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+        if ((b.correctCount || 0) !== (a.correctCount || 0)) return (b.correctCount || 0) - (a.correctCount || 0);
+        return (b.fastestCount || 0) - (a.fastestCount || 0);
+      });
+    }
+
+    // ==================== LIVE FIREBASE STATUS & DIAGNOSTICS ====================
+    function getActiveFirebaseConfig() {
+      const raw = localStorage.getItem(STORAGE_KEY_FB);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.apiKey && parsed.databaseURL) return parsed;
+        } catch (_) {}
+      }
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    function parseFirebaseConfig(raw) {
+      if (!raw || !raw.trim()) return null;
+      const objMatch = raw.trim().match(/\{[\s\S]*\}/);
+      if (!objMatch) return null;
+      const jsonLike = objMatch[0]
+        .replace(/(\r\n|\n|\r)/g, " ")
+        .replace(/,\s*([}\]])/g, "$1")
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/'/g, '"');
+      return JSON.parse(jsonLike);
+    }
+
+    function setLiveConnectionUI(status, detailMsg = "") {
+      if (status === "connected") {
+        state.fbConnected = true;
+        state.transport = "firebase";
+        el.liveStatusPillBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 transition hover:brightness-110";
+        el.liveStatusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+        el.liveStatusText.textContent = "متصل بـ Firebase أونلاين";
+
+        el.diagDot.className = "w-3 h-3 rounded-full bg-emerald-400";
+        el.diagStatusTitle.className = "text-sm font-black text-emerald-300";
+        el.diagStatusTitle.textContent = "✅ الربط بـ Firebase شغال ومباشر";
+        el.diagDetailText.textContent = detailMsg || "تم الاتصال بسيرفر Realtime Database بنجاح. يمكنك اللعب الآن مع أصحابك من أي جهاز.";
+
+        el.syncModeTag.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300";
+        el.syncModeTag.textContent = "متصل أونلاين ●";
+        el.syncModeDesc.textContent = "سيرفر Firebase شغال وجاهز لاستقبال غرف اللعب الحية مع أصحابك من أي مكان.";
+      } else if (status === "connecting") {
+        state.fbConnected = false;
+        el.liveStatusPillBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1.5 transition";
+        el.liveStatusDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        el.liveStatusText.textContent = "جاري الاتصال بـ Firebase...";
+
+        el.diagDot.className = "w-3 h-3 rounded-full bg-amber-400 animate-pulse";
+        el.diagStatusTitle.className = "text-sm font-black text-amber-300";
+        el.diagStatusTitle.textContent = "⏳ جاري الاتصال بالسيرفر...";
+        el.diagDetailText.textContent = detailMsg || "يتم التحقق من الاتصال بـ Realtime Database...";
+
+        el.syncModeTag.className = "px-2 py-0.5 rounded bg-amber-500/20 text-amber-300";
+        el.syncModeTag.textContent = "جاري الاتصال...";
+      } else {
+        state.fbConnected = false;
+        state.transport = "broadcast";
+        el.liveStatusPillBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/40 flex items-center gap-1.5 transition hover:brightness-110";
+        el.liveStatusDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        el.liveStatusText.textContent = "غير متصل بـ Firebase (وضع محلي)";
+
+        el.diagDot.className = "w-3 h-3 rounded-full bg-rose-500";
+        el.diagStatusTitle.className = "text-sm font-black text-rose-300";
+        el.diagStatusTitle.textContent = "❌ غير متصل بـ Firebase";
+        el.diagDetailText.textContent = detailMsg || "تأكد من تفعيل Realtime Database في مشروع questions-9dd1d والسماح بالقراءة والكتابة في Rules.";
+
+        el.syncModeTag.className = "px-2 py-0.5 rounded bg-rose-500/20 text-rose-300";
+        el.syncModeTag.textContent = "وضع محلي";
+        el.syncModeDesc.textContent = "يعمل حالياً على هذا الجهاز/التبويبات. اضغط على «فحص الربط» بالأعلى للتأكد من إعدادات Firebase.";
+      }
+    }
+
+    async function connectFirebaseLive() {
+      const cfg = getActiveFirebaseConfig();
+      setLiveConnectionUI("connecting");
+
+      try {
+        const [{ initializeApp, getApps, getApp, deleteApp }, rtdb] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
+        ]);
+
+        if (state.fbInfoUnsub) {
+          try { state.fbInfoUnsub(); } catch (_) {}
+          state.fbInfoUnsub = null;
+        }
+
+        let app;
+        if (getApps().length) {
+          await deleteApp(getApp());
+        }
+        app = initializeApp(cfg);
+        state.fbDb = rtdb.getDatabase(app);
+        state.fbMod = rtdb;
+
+        // Monitor real-time connection via .info/connected
+        const connectedRef = rtdb.ref(state.fbDb, ".info/connected");
+        state.fbInfoUnsub = rtdb.onValue(connectedRef, (snap) => {
+          if (snap.val() === true) {
+            setLiveConnectionUI("connected", `متصل فعلياً بقاعدة البيانات (${cfg.projectId}) وجاهز للعب الأونلاين!`);
+          } else {
+            setLiveConnectionUI("disconnected", "انقطع الاتصال اللحظي بسيرفر Firebase. تحقق من الإنترنت أو تفعيل Realtime Database.");
+          }
+        });
+
+        return true;
+      } catch (err) {
+        console.warn("Firebase connection init failed:", err);
+        setLiveConnectionUI("disconnected", `تعذر الاتصال بـ Firebase: ${err.message || "خطأ في التهيئة"}`);
+        return false;
+      }
+    }
+
+    async function runReadWriteDiagnostic() {
+      if (!state.fbDb || !state.fbMod) {
+        showToast("لم يتم تهيئة Firebase بعد", "error");
+        return;
+      }
+      el.runDiagTestBtn.disabled = true;
+      el.runDiagTestBtn.textContent = "جاري الفحص...";
+      try {
+        const { ref, set, get, remove } = state.fbMod;
+        const pingRef = ref(state.fbDb, `rooms/PING_${state.playerId.slice(2, 6).toUpperCase()}`);
+        const payload = { code: "PING", ok: true, ts: Date.now() };
+        await set(pingRef, payload);
+        const snap = await get(pingRef);
+        await remove(pingRef).catch(() => {});
+        if (snap.exists() && snap.val().ok === true) {
+          setLiveConnectionUI("connected", "✅ اختبار القراءة والكتابة نجح 100%! قواعد الأمان والاتصال شغالين تمام.");
+          showToast("اختبار الربط ناجح 100%! 🎉", "success");
+        } else {
+          setLiveConnectionUI("disconnected", "تمت الكتابة لكن تعذرت القراءة، راجع Rules في Firebase.");
+        }
+      } catch (err) {
+        setLiveConnectionUI("disconnected", `فشل اختبار الكتابة/القراءة: ${err.message} — تأكد من نشر قواعد الأمان (Rules) في Realtime Database.`);
+        showToast("فشل اختبار الكتابة، راجع Rules في Firebase", "error");
+      } finally {
+        el.runDiagTestBtn.disabled = false;
+        el.runDiagTestBtn.textContent = "⚡ اختبار القراءة والكتابة الآن";
+      }
+    }
+
+    // ==================== ROOM SYNC ====================
+    function detachRoomListeners() {
+      if (state.fbUnsub) {
+        try { state.fbUnsub(); } catch (_) {}
+        state.fbUnsub = null;
+      }
+      if (state.bc) {
+        try { state.bc.close(); } catch (_) {}
+        state.bc = null;
+      }
+    }
+
+    function subscribeToRoom(code) {
+      detachRoomListeners();
+      const normalized = code.toUpperCase();
+
+      if (state.transport === "firebase" && state.fbDb && state.fbMod) {
+        const { ref, onValue } = state.fbMod;
+        state.fbRoomRef = ref(state.fbDb, `rooms/${normalized}`);
+        state.fbUnsub = onValue(state.fbRoomRef, (snap) => {
+          const val = snap.val();
+          if (!val) return;
+          applyRoomSnapshot(val);
+        }, (err) => {
+          console.error("RTDB room error:", err);
+          showToast("تعذرت قراءة بيانات الغرفة — تأكد من قواعد Rules في Firebase", "error");
+        });
+      } else if (typeof BroadcastChannel !== "undefined") {
+        state.bc = new BroadcastChannel(`speed_quiz_rtdb_${normalized}`);
+        state.bc.onmessage = (ev) => {
+          if (!ev.data) return;
+          if (ev.data.type === "FULL_STATE" && ev.data.state) {
+            applyRoomSnapshot(ev.data.state);
+          } else if (ev.data.type === "REQUEST_STATE") {
+            pushFullRoomState();
+          }
+        };
+        state.bc.postMessage({ type: "REQUEST_STATE" });
+      }
+    }
+
+    function pushFullRoomState() {
+      if (!state.roomCode) return;
+      const payload = {
+        code: state.roomCode,
+        hostId: state.isHost ? state.playerId : (Object.values(state.players).find(p => p.isHost)?.id || state.playerId),
+        status: state.match.status === "lobby" ? "lobby" : (state.match.status === "finished" ? "finished" : "playing"),
+        settings: {
+          pack: state.pack,
+          questionCount: state.questionCount,
+          secondsPerQuestion: state.secondsPerQuestion,
+          shuffle: state.shuffle
+        },
+        players: state.players,
+        match: state.match,
+        updatedAt: Date.now()
+      };
+
+      if (state.transport === "firebase" && state.fbDb && state.fbMod) {
+        const { ref, set } = state.fbMod;
+        set(ref(state.fbDb, `rooms/${state.roomCode}`), payload).catch((err) => {
+          console.warn("Failed writing room to RTDB:", err);
+          showToast("تعذر حفظ التحديث في Firebase، راجع قواعد الأمان", "error");
+        });
+      } else if (state.bc) {
+        state.bc.postMessage({ type: "FULL_STATE", state: payload });
+      }
+    }
+
+    function sendRoomReaction(emoji) {
+      SoundEngine.click();
+      const reactionId = `${state.playerId}_${Date.now()}`;
+      state.lastReactionId = reactionId;
+      spawnFloatingEmoji(emoji, state.nickname || "أنت");
+
+      if (!state.roomCode) return;
+      const reactionPayload = {
+        id: reactionId,
+        emoji,
+        sender: state.nickname || "لاعب",
+        ts: Date.now()
+      };
+
+      if (state.transport === "firebase" && state.fbDb && state.fbMod) {
+        const { ref, set } = state.fbMod;
+        set(ref(state.fbDb, `rooms/${state.roomCode}/lastReaction`), reactionPayload).catch(() => {});
+      } else if (state.bc) {
+        state.match.lastReaction = reactionPayload;
+        pushFullRoomState();
+      }
+    }
+
+    function applyRoomSnapshot(remote) {
+      if (remote.settings) {
+        state.pack = remote.settings.pack || state.pack;
+        state.questionCount = remote.settings.questionCount || state.questionCount;
+        state.secondsPerQuestion = remote.settings.secondsPerQuestion || state.secondsPerQuestion;
+        state.shuffle = remote.settings.shuffle !== undefined ? remote.settings.shuffle : state.shuffle;
+      }
+
+      if (remote.players && typeof remote.players === "object") {
+        state.players = { ...state.players, ...remote.players };
+      }
+
+      const incomingReaction = remote.lastReaction || (remote.match && remote.match.lastReaction);
+      if (incomingReaction && incomingReaction.id && incomingReaction.id !== state.lastReactionId) {
+        state.lastReactionId = incomingReaction.id;
+        spawnFloatingEmoji(incomingReaction.emoji, incomingReaction.sender);
+      }
+
+      const prevMatchStatus = state.match.status;
+      const prevQuestionIdx = state.match.currentIndex;
+
+      if (remote.match) {
+        state.match = {
+          ...state.match,
+          ...remote.match,
+          questions: Array.isArray(remote.match.questions) ? remote.match.questions : state.match.questions,
+          answers: remote.match.answers || {}
+        };
+      }
+
+      if (state.match.status === "lobby") {
+        if (state.screen !== "home") setScreen("lobby");
+        renderLobby();
+      } else if (state.match.status === "playing" || state.match.status === "revealed") {
+        if (state.screen !== "play") setScreen("play");
+        if (prevMatchStatus !== state.match.status || prevQuestionIdx !== state.match.currentIndex) {
+          if (state.match.status === "playing") {
+            resetQuestionPowerupEffects();
+            startSyncedQuestionClock();
+            renderQuestionStage();
+          } else if (state.match.status === "revealed") {
+            renderRevealedStage();
+          }
+        } else {
+          renderQuestionStage();
+          if (state.match.status === "revealed") {
+            renderRevealedStage();
+          }
+        }
+        renderLiveStandings();
+      } else if (state.match.status === "finished") {
+        if (state.screen !== "podium") {
+          renderPodium();
+        }
+      }
+    }
+
+    // ==================== ROOM CREATION & JOINING ====================
+    function validateIdentity() {
+      const nick = el.nicknameInput.value.trim();
+      if (!nick) {
+        showToast("اكتب اسمك المستعار أولاً لكي يراك أصحابك", "error");
+        el.nicknameInput.focus();
+        return null;
+      }
+      state.nickname = nick;
+      return nick;
+    }
+
+    function createNewRoom() {
+      if (!validateIdentity()) return;
+      SoundEngine.click();
+      const code = generateRoomCode();
+      state.roomCode = code;
+      state.isHost = true;
+
+      state.pack = el.packSelect.value;
+      state.shuffle = el.shuffleToggle.checked;
+      state.match = {
+        status: "lobby",
+        questions: [],
+        currentIndex: 0,
+        questionStartedAt: 0,
+        secondsPerQuestion: state.secondsPerQuestion,
+        answers: {},
+        fastestCorrectId: null
+      };
+
+      state.players = {
+        [state.playerId]: {
+          id: state.playerId,
+          name: state.nickname,
+          nickname: state.nickname,
+          avatar: state.avatar,
+          isHost: true,
+          score: 0,
+          correctCount: 0,
+          fastestCount: 0,
+          bestTimeSec: null,
+          streak: 0,
+          bestStreak: 0
+        }
+      };
+
+      subscribeToRoom(code);
+      pushFullRoomState();
+      setScreen("lobby");
+      renderLobby();
+      showToast(`تم إنشاء الغرفة بكود ${code} 🎉`, "success");
+    }
+
+    function joinExistingRoom(presetCode = null) {
+      if (!validateIdentity()) return;
+      SoundEngine.click();
+      const code = (presetCode || el.joinCodeInput.value).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (code.length < 4) {
+        showToast("أدخل كود غرفة صحيحاً (5 أحرف)", "error");
+        el.joinCodeInput.focus();
+        return;
+      }
+
+      state.roomCode = code;
+      state.isHost = false;
+      el.joinCodeInput.value = code;
+
+      state.players[state.playerId] = {
+        id: state.playerId,
+        name: state.nickname,
+        nickname: state.nickname,
+        avatar: state.avatar,
+        isHost: false,
+        score: 0,
+        correctCount: 0,
+        fastestCount: 0,
+        bestTimeSec: null,
+        streak: 0,
+        bestStreak: 0
+      };
+
+      subscribeToRoom(code);
+      pushFullRoomState();
+      setScreen("lobby");
+      renderLobby();
+      showToast(`انضممت إلى الغرفة ${code}!`, "success");
+    }
+
+    function renderLobby() {
+      el.lobbyRoomCodeDisplay.textContent = state.roomCode;
+      el.lobbyPackLabel.textContent = getPackArabicName(state.pack);
+      el.lobbyCountLabel.textContent = `${state.questionCount} أسئلة`;
+      el.lobbyTimerLabel.textContent = `${state.secondsPerQuestion} ثانية`;
+
+      const list = Object.values(state.players);
+      el.lobbyPlayersCount.textContent = `${list.length} ${list.length === 1 ? "لاعب" : "لاعبين"}`;
+
+      el.lobbyPlayersGrid.innerHTML = "";
+      list.forEach((p) => {
+        const isMe = p.id === state.playerId;
+        const card = document.createElement("div");
+        card.className = `p-3.5 rounded-2xl border flex items-center justify-between gap-2 ${
+          isMe ? "bg-cyan-500/10 border-cyan-400/40" : "bg-slate-950/80 border-white/10"
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-2xl shrink-0">${p.avatar}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-white truncate flex items-center gap-1.5">
+                <span>${p.nickname || p.name}</span>
+                ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-300">أنت</span>' : ""}
+              </div>
+              <div class="text-[11px] ${p.isHost ? "text-amber-300 font-bold" : "text-emerald-300"}">
+                ${p.isHost ? "👑 منشئ الغرفة" : "● جاهز للعب"}
+              </div>
+            </div>
+          </div>
+          <span class="text-xs font-black text-slate-400">0 ن</span>
+        `;
+        el.lobbyPlayersGrid.appendChild(card);
+      });
+    }
+
+    // ==================== POWER-UPS ====================
+    function resetAllPowerupsForNewMatch() {
+      state.powerups = {
+        used5050: false,
+        usedDouble: false,
+        usedExtraTime: false,
+        activeDoubleThisQ: false,
+        extraSecondsThisQ: 0,
+        hiddenOptionsThisQ: []
+      };
+      updatePowerupButtonsUI();
+    }
+
+    function resetQuestionPowerupEffects() {
+      state.powerups.activeDoubleThisQ = false;
+      state.powerups.extraSecondsThisQ = 0;
+      state.powerups.hiddenOptionsThisQ = [];
+      updatePowerupButtonsUI();
+    }
+
+    function updatePowerupButtonsUI() {
+      const locked = state.match.status !== "playing" || Boolean(state.match.answers[state.playerId]);
+      el.pu5050Btn.disabled = locked || state.powerups.used5050;
+      el.puDoubleBtn.disabled = locked || state.powerups.usedDouble;
+      el.puTimeBtn.disabled = locked || state.powerups.usedExtraTime;
+      el.activeDoubleBadge.classList.toggle("hidden", !state.powerups.activeDoubleThisQ);
+    }
+
+    function activate5050() {
+      if (state.powerups.used5050 || state.match.status !== "playing") return;
+      const q = state.match.questions[state.match.currentIndex];
+      if (!q) return;
+
+      const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== q.correctIndex);
+      const removed = shuffle(wrongIndices).slice(0, 2);
+      state.powerups.used5050 = true;
+      state.powerups.hiddenOptionsThisQ = removed;
+
+      SoundEngine.powerup();
+      updatePowerupButtonsUI();
+      renderQuestionStage();
+      showToast("✂️ تم حذف إجابتين خاطئتين!", "success");
+    }
+
+    function activateDoublePoints() {
+      if (state.powerups.usedDouble || state.match.status !== "playing") return;
+      state.powerups.usedDouble = true;
+      state.powerups.activeDoubleThisQ = true;
+
+      SoundEngine.powerup();
+      updatePowerupButtonsUI();
+      showToast("✨ تم تفعيل مضاعفة النقاط (2x) لهذا السؤال!", "success");
+    }
+
+    function activateExtraTime() {
+      if (state.powerups.usedExtraTime || state.match.status !== "playing") return;
+      state.powerups.usedExtraTime = true;
+      state.powerups.extraSecondsThisQ = 5;
+
+      SoundEngine.powerup();
+      updatePowerupButtonsUI();
+      showToast("⏳ تمت إضافة +5 ثوانٍ لوقتك في هذا السؤال!", "success");
+    }
+
+    // ==================== GAMEPLAY & SYNCHRONIZED TIMER ====================
+    function prepareQuestions() {
+      const pool = state.pack === "all"
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.category === state.pack);
+      const baseList = state.shuffle ? shuffle(pool) : [...pool];
+      const chosen = baseList.slice(0, Math.min(state.questionCount, baseList.length));
+
+      return chosen.map((item) => {
+        if (!state.shuffle) return { ...item };
+        const pairs = item.options.map((text, idx) => ({ text, correct: idx === item.correctIndex }));
+        const mixed = shuffle(pairs);
+        return {
+          ...item,
+          options: mixed.map((m) => m.text),
+          correctIndex: mixed.findIndex((m) => m.correct)
+        };
+      });
+    }
+
+    function startSyncedMatch() {
+      clearLocalTimers();
+      resetAllPowerupsForNewMatch();
+      const qs = prepareQuestions();
+
+      const resetPlayers = {};
+      Object.values(state.players).forEach((p) => {
+        resetPlayers[p.id] = {
+          ...p,
+          score: 0,
+          correctCount: 0,
+          fastestCount: 0,
+          bestTimeSec: null,
+          streak: 0,
+          bestStreak: 0
+        };
+      });
+      state.players = resetPlayers;
+
+      state.match = {
+        status: "playing",
+        questions: qs,
+        currentIndex: 0,
+        questionStartedAt: Date.now(),
+        secondsPerQuestion: state.secondsPerQuestion,
+        answers: {},
+        fastestCorrectId: null
+      };
+
+      pushFullRoomState();
+      setScreen("play");
+      startSyncedQuestionClock();
+      renderQuestionStage();
+      renderLiveStandings();
+    }
+
+    function startSyncedQuestionClock() {
+      clearLocalTimers();
+      const baseDurationSec = state.match.secondsPerQuestion || state.secondsPerQuestion;
+      const startedAt = state.match.questionStartedAt || Date.now();
+      let lastWhole = baseDurationSec + 5;
+
+      const updateClock = () => {
+        if (state.match.status !== "playing") return;
+        const effectiveDuration = baseDurationSec + (state.powerups.extraSecondsThisQ || 0);
+        const elapsedSec = Math.max(0, (Date.now() - startedAt) / 1000);
+        const remaining = Math.max(0, effectiveDuration - elapsedSec);
+        const pct = Math.max(0, Math.min(100, (remaining / effectiveDuration) * 100));
+
+        el.qTimerBar.style.width = `${pct}%`;
+        el.qTimerDisplay.textContent = `${Math.ceil(remaining)}s`;
+
+        if (pct <= 25) {
+          el.qTimerDisplay.className = "min-w-[68px] text-center px-3 py-1.5 rounded-2xl bg-rose-500/20 border border-rose-500 text-rose-300 font-black text-lg sm:text-xl tabular-nums animate-pulse-fast";
+        } else if (pct <= 55) {
+          el.qTimerDisplay.className = "min-w-[68px] text-center px-3 py-1.5 rounded-2xl bg-amber-500/20 border border-amber-400 text-amber-300 font-black text-lg sm:text-xl tabular-nums";
+        } else {
+          el.qTimerDisplay.className = "min-w-[68px] text-center px-3 py-1.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-black text-lg sm:text-xl tabular-nums";
+        }
+
+        const whole = Math.ceil(remaining);
+        if (whole < lastWhole && whole > 0) {
+          lastWhole = whole;
+          SoundEngine.tick(whole <= 3);
+        }
+
+        if (remaining <= 0) {
+          clearLocalTimers();
+          revealQuestionResult();
+        }
+      };
+
+      updateClock();
+      state.timerInterval = setInterval(updateClock, 100);
+    }
+
+    function renderQuestionStage() {
+      const q = state.match.questions[state.match.currentIndex];
+      if (!q) return;
+
+      el.qIndexBadge.textContent = `سؤال ${state.match.currentIndex + 1} / ${state.match.questions.length}`;
+      el.qCatBadge.textContent = q.categoryLabel;
+      el.qPromptText.textContent = q.question;
+      updatePowerupButtonsUI();
+
+      const myAns = state.match.answers[state.playerId];
+      const isLocked = state.match.status !== "playing" || Boolean(myAns);
+
+      el.qChoicesGrid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const isRemovedBy5050 = state.powerups.hiddenOptionsThisQ.includes(idx);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isLocked || isRemovedBy5050;
+
+        let styleCls = "bg-slate-950/90 border-white/15 text-white";
+        if (isRemovedBy5050 && state.match.status === "playing") {
+          styleCls = "bg-slate-950/40 border-white/5 text-slate-600 line-through opacity-40";
+        } else if (state.match.status === "revealed") {
+          if (idx === q.correctIndex) {
+            styleCls = "bg-emerald-500/25 border-emerald-400 text-emerald-100 ring-2 ring-emerald-400/40";
+          } else if (myAns && myAns.optionIndex === idx) {
+            styleCls = "bg-rose-500/25 border-rose-400 text-rose-100";
+          }
+        } else if (myAns && myAns.optionIndex === idx) {
+          styleCls = myAns.isCorrect
+            ? "bg-emerald-500/20 border-emerald-400 text-emerald-100 ring-2 ring-emerald-400/35"
+            : "bg-rose-500/20 border-rose-400 text-rose-100 ring-2 ring-rose-400/35";
+        }
+
+        btn.className = `choice-btn w-full p-4 rounded-2xl border-2 text-right font-extrabold text-sm sm:text-base flex items-center gap-3 ${styleCls} ${btn.disabled ? "cursor-default" : "cursor-pointer"}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-xl bg-slate-800 border border-white/10 flex items-center justify-center text-cyan-300 font-black text-sm">
+            ${LETTERS[idx]}
+          </span>
+          <span class="leading-snug">${optText}</span>
+        `;
+
+        btn.addEventListener("click", () => submitAnswer(idx));
+        el.qChoicesGrid.appendChild(btn);
+      });
+
+      if (myAns && state.match.status === "playing") {
+        el.qResultBanner.classList.remove("hidden");
+        el.qResultBanner.className = "rounded-2xl p-4 border bg-cyan-500/10 border-cyan-400/30";
+        el.qResultTitle.textContent = myAns.isCorrect
+          ? `⚡ إجابة صحيحة خلال ${myAns.elapsedSec.toFixed(1)} ثانية!`
+          : `تم تسجيل إجابتك في ${myAns.elapsedSec.toFixed(1)} ثانية`;
+        el.qResultScorePill.textContent = `+${myAns.pointsEarned} نقطة`;
+        el.qResultScorePill.className = "font-black text-xs sm:text-sm px-3 py-1 rounded-xl bg-cyan-500/20 text-cyan-200";
+        el.qResultInfo.textContent = "بانتظار بقية المتسابقين أو انتهاء العداد لكشف النتيجة الكاملة...";
+      } else if (state.match.status === "playing") {
+        el.qResultBanner.classList.add("hidden");
+        el.qNextControls.classList.add("hidden");
+      }
+    }
+
+    function submitAnswer(optionIndex) {
+      if (state.match.status !== "playing") return;
+      if (state.match.answers[state.playerId]) return;
+
+      const q = state.match.questions[state.match.currentIndex];
+      if (!q) return;
+
+      const durationSec = (state.match.secondsPerQuestion || state.secondsPerQuestion) + (state.powerups.extraSecondsThisQ || 0);
+      const nowMs = Date.now();
+      const rawElapsed = (nowMs - (state.match.questionStartedAt || nowMs)) / 1000;
+      const elapsedSec = Math.min(durationSec, Math.max(0.1, +rawElapsed.toFixed(2)));
+      const isCorrect = optionIndex === q.correctIndex;
+
+      let pointsEarned = 0;
+      let isFastest = false;
+
+      if (isCorrect) {
+        const timeRatio = Math.max(0, (durationSec - elapsedSec) / durationSec);
+        const basePts = 500;
+        const speedPts = Math.round(timeRatio * 500);
+
+        if (!state.match.fastestCorrectId) {
+          state.match.fastestCorrectId = state.playerId;
+          isFastest = true;
+        }
+        const firstBonus = isFastest ? 150 : 0;
+
+        const me = state.players[state.playerId] || {};
+        const nextStreak = (me.streak || 0) + 1;
+        const streakBonus = nextStreak >= 2 ? Math.min(200, (nextStreak - 1) * 40) : 0;
+
+        let rawScore = basePts + speedPts + firstBonus + streakBonus;
+        if (state.powerups.activeDoubleThisQ) {
+          rawScore *= 2;
+        }
+        pointsEarned = rawScore;
+
+        const prevBest = me.bestTimeSec;
+        const nextBestTime = (prevBest === null || prevBest === undefined)
+          ? elapsedSec
+          : Math.min(prevBest, elapsedSec);
+
+        state.players[state.playerId] = {
+          ...me,
+          score: (me.score || 0) + pointsEarned,
+          correctCount: (me.correctCount || 0) + 1,
+          fastestCount: (me.fastestCount || 0) + (isFastest ? 1 : 0),
+          bestTimeSec: nextBestTime,
+          streak: nextStreak,
+          bestStreak: Math.max(me.bestStreak || 0, nextStreak)
+        };
+        SoundEngine.correct();
+      } else {
+        const me = state.players[state.playerId] || {};
+        state.players[state.playerId] = {
+          ...me,
+          streak: 0
+        };
+        SoundEngine.wrong();
+      }
+
+      state.match.answers[state.playerId] = {
+        optionIndex,
+        isCorrect,
+        elapsedSec,
+        pointsEarned,
+        isFastest,
+        answeredAt: nowMs
+      };
+
+      pushFullRoomState();
+      renderQuestionStage();
+      renderLiveStandings();
+
+      const playerIds = Object.keys(state.players);
+      const allDone = playerIds.length > 0 && playerIds.every((pid) => Boolean(state.match.answers[pid]));
+      if (allDone) {
+        clearLocalTimers();
+        revealQuestionResult();
+      }
+    }
+
+    function revealQuestionResult() {
+      if (state.match.status === "revealed") return;
+      state.match.status = "revealed";
+      clearLocalTimers();
+      pushFullRoomState();
+      renderRevealedStage();
+    }
+
+    function renderRevealedStage() {
+      renderQuestionStage();
+      renderLiveStandings();
+
+      const q = state.match.questions[state.match.currentIndex];
+      if (!q) return;
+
+      const myAns = state.match.answers[state.playerId];
+      const fastestPlayer = state.match.fastestCorrectId ? state.players[state.match.fastestCorrectId] : null;
+
+      el.qResultBanner.classList.remove("hidden");
+      if (myAns && myAns.isCorrect) {
+        el.qResultBanner.className = "rounded-2xl p-4 border bg-emerald-500/15 border-emerald-400/45";
+        el.qResultTitle.textContent = myAns.isFastest
+          ? `⚡ إجابة صحيحة وأنت الأسرع (${myAns.elapsedSec.toFixed(1)}ث)!`
+          : `✅ إجابة صحيحة خلال ${myAns.elapsedSec.toFixed(1)} ثانية`;
+        el.qResultScorePill.textContent = `+${myAns.pointsEarned} نقطة`;
+        el.qResultScorePill.className = "font-black text-xs sm:text-sm px-3 py-1 rounded-xl bg-emerald-500/25 text-emerald-200";
+      } else if (myAns && !myAns.isCorrect) {
+        el.qResultBanner.className = "rounded-2xl p-4 border bg-rose-500/15 border-rose-400/45";
+        el.qResultTitle.textContent = `❌ إجابة خاطئة — الصحيحة: ${q.options[q.correctIndex]}`;
+        el.qResultScorePill.textContent = `0 نقطة`;
+        el.qResultScorePill.className = "font-black text-xs sm:text-sm px-3 py-1 rounded-xl bg-rose-500/25 text-rose-200";
+      } else {
+        el.qResultBanner.className = "rounded-2xl p-4 border bg-amber-500/15 border-amber-400/40";
+        el.qResultTitle.textContent = `⏰ انتهى الوقت! الإجابة الصحيحة: ${q.options[q.correctIndex]}`;
+        el.qResultScorePill.textContent = `0 نقطة`;
+        el.qResultScorePill.className = "font-black text-xs sm:text-sm px-3 py-1 rounded-xl bg-amber-500/25 text-amber-200";
+      }
+
+      const fastestText = fastestPlayer
+        ? ` • ⚡ الأسرع: ${fastestPlayer.avatar} ${fastestPlayer.nickname || fastestPlayer.name}`
+        : "";
+      el.qResultInfo.textContent = `${q.fact}${fastestText}`;
+
+      const isLast = state.match.currentIndex >= state.match.questions.length - 1;
+      el.qNextBtnText.textContent = isLast ? "عرض منصة التتويج 🏆" : "السؤال التالي";
+      el.qAutoNextLabel.textContent = isLast
+        ? "الانتقال التلقائي للنتائج خلال 3.5 ثوانٍ..."
+        : "الانتقال التلقائي للسؤال التالي خلال 3.5 ثوانٍ...";
+      el.qNextControls.classList.remove("hidden");
+
+      clearTimeout(state.autoNextTimeout);
+      state.autoNextTimeout = setTimeout(() => {
+        advanceToNextQuestion();
+      }, 3500);
+    }
+
+    function advanceToNextQuestion() {
+      clearLocalTimers();
+      if (state.match.currentIndex + 1 < state.match.questions.length) {
+        resetQuestionPowerupEffects();
+        state.match = {
+          ...state.match,
+          status: "playing",
+          currentIndex: state.match.currentIndex + 1,
+          questionStartedAt: Date.now(),
+          answers: {},
+          fastestCorrectId: null
+        };
+        pushFullRoomState();
+        startSyncedQuestionClock();
+        renderQuestionStage();
+        renderLiveStandings();
+      } else {
+        state.match.status = "finished";
+        pushFullRoomState();
+        renderPodium();
+      }
+    }
+
+    // ==================== LEADERBOARD & PODIUM ====================
+    function renderLiveStandings() {
+      const sorted = getSortedStandings();
+      const totalPlayers = sorted.length;
+      const answeredTotal = sorted.filter((p) => Boolean(state.match.answers[p.id])).length;
+      el.answeredCountTag.textContent = `${answeredTotal} / ${totalPlayers} أجابوا`;
+
+      el.liveStandingsList.innerHTML = "";
+      sorted.forEach((p, i) => {
+        const rank = i + 1;
+        let badge = `<span class="w-6 text-center text-xs font-black text-slate-400">#${rank}</span>`;
+        if (rank === 1) badge = `<span class="text-lg">🥇</span>`;
+        else if (rank === 2) badge = `<span class="text-lg">🥈</span>`;
+        else if (rank === 3) badge = `<span class="text-lg">🥉</span>`;
+
+        const ans = state.match.answers[p.id];
+        let statusStr = `<span class="text-[11px] text-slate-400">يفكر...</span>`;
+        if (ans) {
+          if (ans.isFastest && ans.isCorrect) {
+            statusStr = `<span class="text-[11px] font-black text-amber-300">⚡ الأسرع (+${ans.pointsEarned})</span>`;
+          } else if (ans.isCorrect) {
+            statusStr = `<span class="text-[11px] font-bold text-emerald-300">✓ صح (+${ans.pointsEarned})</span>`;
+          } else {
+            statusStr = `<span class="text-[11px] font-bold text-rose-400">✗ خطأ</span>`;
+          }
+        }
+
+        const row = document.createElement("div");
+        row.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+          rank === 1 ? "bg-amber-400/10 border-amber-400/35" : "bg-slate-950/80 border-white/10"
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${badge}
+            <span class="text-2xl shrink-0">${p.avatar}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-white truncate flex items-center gap-1">
+                <span>${p.nickname || p.name}</span>
+                ${(p.streak || 0) >= 2 ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300">🔥${p.streak}</span>` : ""}
+              </div>
+              <div>${statusStr}</div>
+            </div>
+          </div>
+          <div class="text-left shrink-0">
+            <div class="text-base font-black text-cyan-300 tabular-nums">${(p.score || 0).toLocaleString("ar-EG")}</div>
+            <div class="text-[10px] text-slate-400">نقطة</div>
+          </div>
+        `;
+        el.liveStandingsList.appendChild(row);
+      });
+    }
+
+    function renderPodium() {
+      clearLocalTimers();
+      setScreen("podium");
+      SoundEngine.fanfare();
+      spawnConfetti();
+
+      const sorted = getSortedStandings();
+
+      // Special Badges Strip
+      el.specialBadgesStrip.innerHTML = "";
+      const withTime = sorted.filter((p) => typeof p.bestTimeSec === "number");
+      if (withTime.length > 0) {
+        const speedKing = [...withTime].sort((a, b) => a.bestTimeSec - b.bestTimeSec)[0];
+        const b1 = document.createElement("div");
+        b1.className = "px-4 py-2 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 text-xs sm:text-sm font-black text-cyan-200";
+        b1.textContent = `⚡ لقب أسرع إجابة: ${speedKing.avatar} ${speedKing.nickname || speedKing.name} (${speedKing.bestTimeSec.toFixed(1)} ثانية)`;
+        el.specialBadgesStrip.appendChild(b1);
+      }
+
+      const sharpShooter = [...sorted].sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0))[0];
+      if (sharpShooter && (sharpShooter.correctCount || 0) > 0) {
+        const b2 = document.createElement("div");
+        b2.className = "px-4 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-xs sm:text-sm font-black text-emerald-200";
+        b2.textContent = `🎯 لقب دقة عالية: ${sharpShooter.avatar} ${sharpShooter.nickname || sharpShooter.name} (${sharpShooter.correctCount} إجابات صحيحة)`;
+        el.specialBadgesStrip.appendChild(b2);
+      }
+
+      const top = sorted.slice(0, 3);
+      const displaySlots = [
+        top[1] ? { player: top[1], cls: "md:mt-6 border-slate-300/30 bg-slate-900/80", label: "🥈 المركز الثاني" } : null,
+        top[0] ? { player: top[0], cls: "md:-mt-2 border-amber-400/60 bg-gradient-to-b from-amber-400/20 to-slate-950/90 ring-2 ring-amber-400/30", label: "🥇 المركز الأول" } : null,
+        top[2] ? { player: top[2], cls: "md:mt-10 border-amber-700/40 bg-amber-950/25", label: "🥉 المركز الثالث" } : null
+      ].filter(Boolean);
+
+      el.podiumTopThree.innerHTML = "";
+      displaySlots.forEach((slot) => {
+        const p = slot.player;
+        const bestTimeStr = typeof p.bestTimeSec === "number" ? `${p.bestTimeSec.toFixed(1)}ث` : "-";
+        const card = document.createElement("div");
+        card.className = `rounded-3xl border p-5 flex flex-col items-center text-center ${slot.cls}`;
+        card.innerHTML = `
+          <span class="px-3 py-1 rounded-full text-xs font-black bg-white/10 text-white mb-3">${slot.label}</span>
+          <div class="text-5xl mb-2 animate-float">${p.avatar}</div>
+          <div class="text-lg sm:text-xl font-black text-white">${p.nickname || p.name}</div>
+          <div class="text-2xl sm:text-3xl font-black text-cyan-300 mt-1 tabular-nums">${(p.score || 0).toLocaleString("ar-EG")}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${p.correctCount || 0} صحيحة • أسرع وقت ${bestTimeStr}</div>
+        `;
+        el.podiumTopThree.appendChild(card);
+      });
+
+      el.podiumTableBody.innerHTML = "";
+      sorted.forEach((p, idx) => {
+        const bestTimeStr = typeof p.bestTimeSec === "number" ? `${p.bestTimeSec.toFixed(1)} ث` : "—";
+        const tr = document.createElement("tr");
+        tr.className = idx === 0 ? "bg-amber-400/10 font-bold" : "";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-black text-slate-200">#${idx + 1}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${p.avatar}</span>
+              <span class="font-black text-white">${p.nickname || p.name}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-center text-emerald-300 font-bold">${p.correctCount || 0} / ${state.match.questions.length}</td>
+          <td class="py-3 px-4 text-center text-cyan-200 font-bold tabular-nums">${bestTimeStr}</td>
+          <td class="py-3 px-4 text-center text-amber-300 font-bold">${p.fastestCount || 0} ⚡</td>
+          <td class="py-3 px-4 text-left font-black text-cyan-300 tabular-nums">${(p.score || 0).toLocaleString("ar-EG")}</td>
+        `;
+        el.podiumTableBody.appendChild(tr);
+      });
+    }
+
+    function spawnConfetti() {
+      const palette = ["#22d3ee", "#a855f7", "#ec4899", "#f59e0b", "#10b981"];
+      for (let i = 0; i < 40; i++) {
+        const d = document.createElement("div");
+        d.className = "confetti-item rounded-sm";
+        d.style.left = `${Math.random() * 100}vw`;
+        d.style.width = `${6 + Math.random() * 7}px`;
+        d.style.height = `${10 + Math.random() * 10}px`;
+        d.style.backgroundColor = palette[i % palette.length];
+        d.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        d.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 4800);
+      }
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    function renderAvatars() {
+      el.avatarSelector.innerHTML = "";
+      AVATARS.forEach((av) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const selected = state.avatar === av;
+        b.className = `w-9 h-9 rounded-xl text-lg flex items-center justify-center transition ${
+          selected ? "bg-cyan-500/30 ring-2 ring-cyan-400 scale-105" : "hover:bg-slate-800 opacity-75 hover:opacity-100"
+        }`;
+        b.textContent = av;
+        b.addEventListener("click", () => {
+          SoundEngine.click();
+          state.avatar = av;
+          renderAvatars();
+        });
+        el.avatarSelector.appendChild(b);
+      });
+    }
+
+    function bindEvents() {
+      el.soundBtn.addEventListener("click", () => {
+        const on = SoundEngine.toggle();
+        el.soundIcon.textContent = on ? "🔊" : "🔇";
+        showToast(on ? "تم تشغيل المؤثرات الصوتية" : "تم كتم الصوت");
+      });
+
+      const openDiagModal = () => {
+        el.fbConfigTextarea.value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+        el.firebaseModal.classList.remove("hidden");
+        el.firebaseModal.classList.add("flex");
+      };
+      el.openFirebaseBtn.addEventListener("click", openDiagModal);
+      el.liveStatusPillBtn.addEventListener("click", openDiagModal);
+
+      const closeModal = () => {
+        el.firebaseModal.classList.add("hidden");
+        el.firebaseModal.classList.remove("flex");
+      };
+      el.closeFirebaseModalBtn.addEventListener("click", closeModal);
+      el.cancelFirebaseModalBtn.addEventListener("click", closeModal);
+      el.runDiagTestBtn.addEventListener("click", runReadWriteDiagnostic);
+
+      el.saveFirebaseModalBtn.addEventListener("click", async () => {
+        try {
+          const parsed = parseFirebaseConfig(el.fbConfigTextarea.value);
+          if (!parsed || !parsed.apiKey || !parsed.databaseURL) {
+            showToast("تأكد من وجود apiKey و databaseURL في إعدادات Firebase", "error");
+            return;
+          }
+          localStorage.setItem(STORAGE_KEY_FB, JSON.stringify(parsed, null, 2));
+          await connectFirebaseLive();
+          if (state.roomCode) {
+            subscribeToRoom(state.roomCode);
+            pushFullRoomState();
+          }
+          showToast("تم حفظ الإعدادات وتحديث الاتصال", "success");
+        } catch (err) {
+          showToast("صيغة إعدادات Firebase غير صحيحة", "error");
+        }
+      });
+
+      el.resetDefaultFirebaseBtn.addEventListener("click", async () => {
+        localStorage.removeItem(STORAGE_KEY_FB);
+        el.fbConfigTextarea.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+        await connectFirebaseLive();
+        if (state.roomCode) subscribeToRoom(state.roomCode);
+        showToast("تمت استعادة إعدادات مشروع questions-9dd1d");
+      });
+
+      // Emoji reactions buttons
+      document.querySelectorAll(".emoji-send-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const emoji = btn.getAttribute("data-emoji");
+          if (emoji) sendRoomReaction(emoji);
+        });
+      });
+
+      // Tactical Power-ups
+      el.pu5050Btn.addEventListener("click", activate5050);
+      el.puDoubleBtn.addEventListener("click", activateDoublePoints);
+      el.puTimeBtn.addEventListener("click", activateExtraTime);
+
+      // Room actions
+      el.createRoomBtn.addEventListener("click", createNewRoom);
+      el.joinRoomBtn.addEventListener("click", () => joinExistingRoom());
+
+      el.copyCodeBtn.addEventListener("click", () => {
+        copyTextFallback(state.roomCode, `تم نسخ كود الغرفة: ${state.roomCode}`);
+      });
+
+      el.copyInviteLinkBtn.addEventListener("click", () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set("room", state.roomCode);
+        copyTextFallback(url.toString(), "تم نسخ رابط الدعوة المباشر!");
+      });
+
+      el.lengthButtons.querySelectorAll(".len-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          SoundEngine.click();
+          state.questionCount = Number(btn.getAttribute("data-len"));
+          el.lengthButtons.querySelectorAll(".len-btn").forEach((b) => {
+            const active = Number(b.getAttribute("data-len")) === state.questionCount;
+            b.className = `len-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border transition ${
+              active ? "bg-cyan-500/20 border-cyan-400 text-cyan-200" : "bg-slate-950 border-white/10 text-slate-300"
+            }`;
+          });
+        });
+      });
+
+      el.timeButtons.querySelectorAll(".sec-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          SoundEngine.click();
+          state.secondsPerQuestion = Number(btn.getAttribute("data-sec"));
+          el.timeButtons.querySelectorAll(".sec-btn").forEach((b) => {
+            const active = Number(b.getAttribute("data-sec")) === state.secondsPerQuestion;
+            b.className = `sec-btn py-2.5 rounded-xl text-xs sm:text-sm font-black border transition ${
+              active ? "bg-purple-500/20 border-purple-400 text-purple-200" : "bg-slate-950 border-white/10 text-slate-300"
+            }`;
+          });
+        });
+      });
+
+      el.startSyncedMatchBtn.addEventListener("click", startSyncedMatch);
+      el.qNextBtn.addEventListener("click", advanceToNextQuestion);
+      el.replayMatchBtn.addEventListener("click", startSyncedMatch);
+
+      const leaveToHome = () => {
+        clearLocalTimers();
+        detachRoomListeners();
+        state.roomCode = "";
+        setScreen("home");
+      };
+
+      el.returnHomeBtn.addEventListener("click", leaveToHome);
+      el.exitMatchBtn.addEventListener("click", leaveToHome);
+      el.brandHomeBtn.addEventListener("click", () => {
+        if (state.screen === "home") return;
+        leaveToHome();
+      });
+    }
+
+    // ==================== INITIALIZATION ====================
+    async function init() {
+      renderAvatars();
+      bindEvents();
+      await connectFirebaseLive();
+
+      const params = new URLSearchParams(window.location.search);
+      const inviteRoom = params.get("room");
+      if (inviteRoom) {
+        el.joinCodeInput.value = inviteRoom.trim().toUpperCase().slice(0, 5);
+        showToast(`تم تجهيز كود الغرفة ${el.joinCodeInput.value} — اكتب اسمك واضغط انضمام!`);
+      }
+
+      setScreen("home");
+    }
+
+    init();
+  </script>
+</body>
+</html>
