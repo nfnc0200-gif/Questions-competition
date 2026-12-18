@@ -9,25 +9,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Firebase JS SDK v10 Compat (مستقر 100% على المتصفحات و GitHub Pages بدون أخطاء ES Modules) -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <!-- Firebase JS SDK v10.12.2 Compat (مستقر 100% على المتصفحات و GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
           animation: {
             'pulse-fast': 'pulse 0.7s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'pop': 'pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pop': 'pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             'float': 'float 3s ease-in-out infinite',
           },
           keyframes: {
             pop: {
-              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '0%': { transform: 'scale(0.96)', opacity: '0' },
               '100%': { transform: 'scale(1)', opacity: '1' },
             },
             float: {
@@ -41,11 +39,7 @@
   </script>
 
   <style>
-    * {
-      font-family: 'Cairo', sans-serif;
-      box-sizing: border-box;
-    }
-
+    * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
     body {
       background-color: #060913;
       color: #f8fafc;
@@ -56,55 +50,40 @@
         radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.13), transparent 44%),
         radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.08), transparent 45%);
     }
-
     .glass-box {
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(15, 23, 42, 0.88);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.09);
     }
-
     .neon-card {
       box-shadow: 0 0 28px rgba(34, 211, 238, 0.12), inset 0 0 16px rgba(168, 85, 247, 0.06);
       border-color: rgba(34, 211, 238, 0.32);
     }
-
     .btn-neon {
       background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 55%, #ec4899 100%);
       box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-
     .btn-neon:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 12px 30px rgba(34, 211, 238, 0.4);
       filter: brightness(1.06);
     }
-
-    .btn-neon:active:not(:disabled) {
-      transform: translateY(1px) scale(0.99);
-    }
-
+    .btn-neon:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
     .choice-btn {
       transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
-
     .choice-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       border-color: rgba(34, 211, 238, 0.8);
       background-color: rgba(30, 41, 59, 0.96);
     }
-
-    .choice-btn:active:not(:disabled) {
-      transform: scale(0.985);
-    }
-
     @keyframes emojiFloatUp {
       0% { transform: translateY(0) scale(0.7); opacity: 0; }
       15% { opacity: 1; transform: translateY(-22px) scale(1.12); }
       85% { opacity: 1; }
       100% { transform: translateY(-230px) scale(0.95); opacity: 0; }
     }
-
     .floating-reaction {
       position: fixed;
       bottom: 84px;
@@ -112,12 +91,10 @@
       pointer-events: none;
       animation: emojiFloatUp 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
     @keyframes confettiDrop {
       0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
       100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
-
     .confetti-item {
       position: fixed;
       top: -10vh;
@@ -125,7 +102,6 @@
       pointer-events: none;
       animation: confettiDrop linear forwards;
     }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #090d16; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -138,10 +114,10 @@
     <div id="toastBox" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-2xl border backdrop-blur-md flex items-center gap-2"></div>
   </div>
 
-  <!-- Floating Emoji Layer -->
+  <!-- Floating Emoji Stage -->
   <div id="reactionStage" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
 
-  <!-- Firebase Live Diagnostic Modal -->
+  <!-- Firebase Diagnostic Modal -->
   <div id="firebaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
     <div class="glass-box neon-card rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-4 my-auto animate-pop">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -149,13 +125,12 @@
           <span class="text-2xl">📡</span>
           <div>
             <h3 class="text-lg sm:text-xl font-black text-white">فحص الربط بـ Firebase Realtime Database</h3>
-            <p class="text-xs text-slate-400">مراقبة الاتصال اللحظي وفحص صلاحيات القراءة والكتابة</p>
+            <p class="text-xs text-slate-400">مراقبة الاتصال اللحظي واختبار القراءة والكتابة على <code class="text-cyan-300">rooms/TEST1</code></p>
           </div>
         </div>
         <button id="closeFirebaseModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Status Card -->
       <div class="p-4 rounded-2xl bg-slate-950/90 border border-white/10 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -165,23 +140,25 @@
           <button
             id="runDiagTestBtn"
             type="button"
-            class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer"
+            class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer"
           >
-            ⚡ اختبار القراءة والكتابة الآن
+            ⚡ اختبار القراءة والكتابة (rooms/TEST1)
           </button>
         </div>
         <p id="diagDetailText" class="text-xs text-slate-300 leading-relaxed">
           المشروع: <code class="text-cyan-300">questions-9dd1d</code> • قاعدة البيانات: <code class="text-cyan-300">questions-9dd1d-default-rtdb.firebaseio.com</code>
         </p>
-        <div id="diagResultBox" class="hidden p-3 rounded-xl text-xs font-bold border leading-relaxed"></div>
+        <div id="diagResultBox" class="hidden p-3 rounded-xl text-xs font-bold border leading-relaxed break-words"></div>
       </div>
 
-      <details class="rounded-2xl bg-slate-900/80 border border-white/10 p-3.5 text-xs">
-        <summary class="cursor-pointer font-extrabold text-amber-300 select-none">
-          🛡️ قواعد الأمان المتوافقة مع هذا التطبيق (Firebase Rules)
-        </summary>
-        <p class="text-slate-400 mt-1.5 mb-2">انسخ هذه القواعد وضعها في تبويب Rules داخل Realtime Database ثم اضغط Publish:</p>
-        <pre dir="ltr" class="p-3 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto text-[11px] font-mono">{
+      <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-3.5 text-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold text-amber-300">🛡️ قواعد الأمان المتوافقة (Firebase Rules)</span>
+          <button id="copyRulesBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[11px] font-black cursor-pointer">
+            📋 نسخ القواعد
+          </button>
+        </div>
+        <pre id="firebaseRulesPre" dir="ltr" class="p-3 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto text-[11px] font-mono">{
   "rules": {
     ".read": false,
     ".write": false,
@@ -216,7 +193,7 @@
     }
   }
 }</pre>
-      </details>
+      </div>
 
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
         <button id="cancelFirebaseModalBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold transition">
@@ -239,7 +216,6 @@
               <h1 class="text-base sm:text-xl font-black bg-gradient-to-l from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent">
                 تحدي السرعة
               </h1>
-              <!-- Live Firebase Status Badge -->
               <button
                 id="liveStatusPillBtn"
                 type="button"
@@ -250,7 +226,7 @@
                 <span id="liveStatusText">جاري الاتصال...</span>
               </button>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-400">+105 سؤال ممتع • مزامنة لحظية • أونلاين</p>
+            <p class="text-[11px] sm:text-xs text-slate-400">+70 سؤال عام • مزامنة لحظية • أونلاين</p>
           </div>
         </button>
       </div>
@@ -258,7 +234,7 @@
       <div class="flex items-center gap-2">
         <div id="activeRoomPill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs font-extrabold">
           <span>غرفة:</span>
-          <span id="activeRoomPillCode" class="font-mono tracking-widest text-white">-----</span>
+          <span id="activeRoomPillCode" class="font-mono tracking-widest text-white">------</span>
         </div>
 
         <button
@@ -291,22 +267,21 @@
     </div>
   </header>
 
-  <!-- Main App Container -->
+  <!-- Main Container -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
 
     <!-- ==================== SCREEN 1: HOME ==================== -->
     <section id="homeSection" class="space-y-6 animate-pop">
-      <!-- Hero Banner -->
       <div class="glass-box neon-card rounded-3xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="max-w-2xl space-y-2.5">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
-            🚀 نسخة مطوّرة ومستقرة • Firebase Compat • مزامنة وقت السيرفر
+            🚀 Firebase Compat 10.12.2 • مزامنة لحظية مضمونة
           </span>
           <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
             تحدّى أصحابك في <span class="text-cyan-300">الأسئلة العامة</span> والسرعة تحسم!
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            أكثر من <strong class="text-amber-300">105 سؤال ممتع وخفيف</strong> في الثقافة العامة والألغاز والرياضة والألعاب والعالم بدون أي مواد دراسية. العب مع أصحابك من موبايلاتكم في نفس اللحظة!
+            أكثر من <strong class="text-amber-300">70 سؤالاً عاماً ممتعاً وخفيفاً</strong> في الثقافة العامة والألغاز والرياضة والألعاب والعالم بدون أي مواد دراسية. العب مع أصحابك من أجهزتكم في نفس اللحظة!
           </p>
         </div>
 
@@ -322,14 +297,12 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Profile + Create/Join -->
         <div class="lg:col-span-7 space-y-6">
           <!-- Profile -->
           <div class="glass-box rounded-3xl p-5 sm:p-6 space-y-4">
             <h3 class="text-base sm:text-lg font-black text-cyan-300 flex items-center gap-2 border-b border-white/10 pb-3">
               <span>🪪</span> بياناتك كمتسابق
             </h3>
-
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
               <div class="sm:col-span-7">
                 <label for="nicknameInput" class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">
@@ -343,7 +316,6 @@
                   class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-white/15 focus:border-cyan-400 focus:outline-none text-white font-extrabold placeholder:text-slate-500"
                 />
               </div>
-
               <div class="sm:col-span-5">
                 <span class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">اختر رمزك</span>
                 <div id="avatarSelector" class="flex items-center justify-between gap-1 bg-slate-950/80 p-1.5 rounded-2xl border border-white/10"></div>
@@ -351,7 +323,7 @@
             </div>
           </div>
 
-          <!-- Create / Join Cards -->
+          <!-- Create / Join -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div class="glass-box rounded-3xl p-5 border border-cyan-400/25 flex flex-col justify-between space-y-4">
               <div class="space-y-2.5">
@@ -359,9 +331,9 @@
                   <span class="text-xs font-black px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">إنشاء غرفة جديدة</span>
                   <span class="text-xl">👑</span>
                 </div>
-                <h4 class="text-lg font-black text-white">كن أنت الهوست (المضيف)</h4>
+                <h4 class="text-lg font-black text-white">كن أنت الهوست (القائد)</h4>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                  احصل على كود غرفة من 5 أحرف ورابط دعوة مباشر لتشاركه مع أصحابك، وتحكم في بدء الجولة.
+                  احصل على كود غرفة من 6 أحرف/أرقام ورابط دعوة مباشر لتشاركه مع أصحابك.
                 </p>
               </div>
               <button id="createRoomBtn" type="button" class="w-full py-3.5 rounded-2xl btn-neon text-white font-black text-sm sm:text-base cursor-pointer">
@@ -375,16 +347,16 @@
                   <span class="text-xs font-black px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30">انضمام لغرفة</span>
                   <span class="text-xl">🎟️</span>
                 </div>
-                <h4 class="text-lg font-black text-white">ادخل بكود من 5 أحرف</h4>
+                <h4 class="text-lg font-black text-white">ادخل بكود الغرفة</h4>
                 <div>
-                  <label for="joinCodeInput" class="block text-xs font-bold text-slate-300 mb-1">كود الغرفة</label>
+                  <label for="joinCodeInput" class="block text-xs font-bold text-slate-300 mb-1">كود الغرفة (4 إلى 8 أحرف/أرقام)</label>
                   <input
                     id="joinCodeInput"
                     type="text"
-                    maxlength="6"
+                    maxlength="8"
                     dir="ltr"
-                    placeholder="A7K9M"
-                    class="w-full px-4 py-2.5 rounded-2xl bg-slate-950 border border-purple-400/35 focus:border-purple-400 focus:outline-none font-mono text-center text-lg font-black tracking-[0.25em] uppercase text-purple-200"
+                    placeholder="A7K9M2"
+                    class="w-full px-4 py-2.5 rounded-2xl bg-slate-950 border border-purple-400/35 focus:border-purple-400 focus:outline-none font-mono text-center text-lg font-black tracking-[0.22em] uppercase text-purple-200"
                   />
                 </div>
               </div>
@@ -395,39 +367,35 @@
           </div>
         </div>
 
-        <!-- Right Column: Round Settings -->
+        <!-- Settings -->
         <div class="lg:col-span-5">
           <div class="glass-box rounded-3xl p-5 sm:p-6 space-y-5">
             <h3 class="text-base sm:text-lg font-black text-pink-300 flex items-center gap-2 border-b border-white/10 pb-3">
-              <span>🎛️</span> إعدادات الجولة والأسئلة
+              <span>🎛️</span> إعدادات الجولة
             </h3>
-
             <div>
-              <label for="packSelect" class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">
-                اختر قسم الأسئلة
-              </label>
+              <label for="packSelect" class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-1.5">قسم الأسئلة</label>
               <select
                 id="packSelect"
                 class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-white/15 focus:border-cyan-400 focus:outline-none text-white font-extrabold text-sm"
               >
-                <option value="all">🌟 مكس شامل (+105 سؤال من كل الأقسام)</option>
-                <option value="culture">💡 ثقافة عامة ومعلومات غريبة وممتعة</option>
+                <option value="all">🌟 مكس شامل (+70 سؤال من كل الأقسام)</option>
+                <option value="culture">💡 ثقافة عامة ومعلومات غريبة</option>
                 <option value="riddles">🧠 ألغاز وذكاء وسرعة بديهة</option>
                 <option value="world">🌍 دول وعواصم ومعالم سياحية</option>
-                <option value="sports">⚽ رياضة وكرة قدم عالمية وعربية</option>
-                <option value="tech_games">🎮 ألعاب وتقنية وإنترنت</option>
-                <option value="nature_food">🦁 حيوانات وطبيعة وأطعمة العالم</option>
+                <option value="sports">⚽ رياضة وكرة قدم</option>
+                <option value="tech_games">🎮 ألعاب وتقنية يومية</option>
+                <option value="nature_food">🦁 طبيعة وحيوانات وأطعمة</option>
               </select>
             </div>
 
             <div>
               <span class="block text-xs sm:text-sm font-extrabold text-slate-200 mb-2">عدد أسئلة الجولة</span>
-              <div class="grid grid-cols-5 gap-1.5" id="lengthButtons">
+              <div class="grid grid-cols-4 gap-2" id="lengthButtons">
                 <button type="button" data-len="5" class="len-btn py-2.5 rounded-xl text-xs font-black border bg-slate-950 border-white/10 text-slate-300 transition cursor-pointer">5</button>
                 <button type="button" data-len="10" class="len-btn py-2.5 rounded-xl text-xs font-black border bg-cyan-500/20 border-cyan-400 text-cyan-200 transition cursor-pointer">10</button>
                 <button type="button" data-len="15" class="len-btn py-2.5 rounded-xl text-xs font-black border bg-slate-950 border-white/10 text-slate-300 transition cursor-pointer">15</button>
                 <button type="button" data-len="20" class="len-btn py-2.5 rounded-xl text-xs font-black border bg-slate-950 border-white/10 text-slate-300 transition cursor-pointer">20</button>
-                <button type="button" data-len="25" class="len-btn py-2.5 rounded-xl text-xs font-black border bg-slate-950 border-white/10 text-slate-300 transition cursor-pointer">25</button>
               </div>
             </div>
 
@@ -443,7 +411,7 @@
 
             <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-3.5 text-xs text-slate-300 space-y-1">
               <div class="font-black text-amber-300">🃏 بطاقات المساعدة (مرة واحدة لكل لاعب في الجولة):</div>
-              <p>• <strong class="text-cyan-300">حذف إجابتين ✂️</strong> • <strong class="text-amber-300">مضاعفة النقاط 2x ✨</strong> • <strong class="text-emerald-300">+5 ثوانٍ لي ⏳</strong></p>
+              <p>• <strong class="text-cyan-300">حذف إجابتين ✂️</strong> • <strong class="text-amber-300">نقاط 2x ✨</strong> • <strong class="text-emerald-300">+5 ثوانٍ ⏳</strong></p>
             </div>
           </div>
         </div>
@@ -456,16 +424,16 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
             <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5">
-              ● غرفة الانتظار جاهزة
+              ● غرفة الانتظار المباشرة
             </span>
             <h2 class="text-2xl sm:text-3xl font-black text-white">في انتظار انضمام الأصدقاء...</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">شارك كود الغرفة أو رابط الدعوة المباشر مع أصحابك</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">بمجرد ضغط الهوست على «ابدأ السباق»، يدخل الجميع فوراً لنفس السؤال</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 bg-slate-950/90 p-3 rounded-2xl border border-cyan-400/35">
             <div>
               <div class="text-[10px] text-slate-400 font-bold">كود الغرفة</div>
-              <div id="lobbyRoomCodeDisplay" class="text-2xl font-mono font-black tracking-[0.25em] text-cyan-300">-----</div>
+              <div id="lobbyRoomCodeDisplay" class="text-2xl font-mono font-black tracking-[0.22em] text-cyan-300">------</div>
             </div>
             <button id="copyCodeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer">
               📋 نسخ الكود
@@ -512,161 +480,163 @@
             </div>
           </div>
 
-          <button id="startSyncedMatchBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-neon text-white font-black text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
-            <span>ابدأ السباق الآن</span>
-            <span>🏁</span>
-          </button>
-          <div id="waitingForHostMsg" class="hidden px-5 py-3 rounded-2xl bg-slate-900 border border-white/10 text-xs sm:text-sm font-bold text-amber-300">
-            ⏳ في انتظار قيام منشئ الغرفة (الهوست) ببدء الجولة...
+          <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+            <button id="startSyncedMatchBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-neon text-white font-black text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+              <span>ابدأ السباق الآن</span>
+              <span>🏁</span>
+            </button>
+            <div id="waitingForHostMsg" class="hidden px-4 py-3 rounded-2xl bg-slate-900 border border-white/10 text-xs sm:text-sm font-bold text-amber-300">
+              ⏳ بانتظار بدء الجولة من الهوست...
+            </div>
+            <button
+              id="forceSyncBtn"
+              type="button"
+              class="hidden px-4 py-3 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer"
+            >
+              🔄 تحديث الحالة / دخول الجولة
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SCREEN 3: GAMEPLAY ==================== -->
-    <section id="playSection" class="hidden space-y-5 animate-pop">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Main Question Stage -->
+    <!-- ==================== SCREEN 3: PLAY ==================== -->
+    <section id="playSection" class="hidden animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Arena -->
         <div class="lg:col-span-8 space-y-4">
-          <div class="glass-box rounded-3xl p-4 sm:p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="glass-box neon-card rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
-                <span id="qIndexBadge" class="px-3 py-1 rounded-xl bg-slate-800 border border-white/10 text-xs sm:text-sm font-black text-cyan-300">
+                <span id="qIndexBadge" class="px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs sm:text-sm font-black">
                   سؤال 1 / 10
                 </span>
-                <span id="qCatBadge" class="px-3 py-1 rounded-xl bg-purple-500/15 border border-purple-400/30 text-xs sm:text-sm font-bold text-purple-200">
+                <span id="qCatBadge" class="px-3 py-1 rounded-xl bg-purple-500/15 border border-purple-400/35 text-purple-200 text-xs sm:text-sm font-extrabold">
                   ثقافة عامة
                 </span>
-                <span id="activeDoubleBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-black text-amber-300">
+                <span id="activeDoubleBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-300 text-xs font-black">
                   ✨ مضاعفة 2x
                 </span>
               </div>
-
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-slate-400 font-bold">الوقت:</span>
-                <div id="qTimerDisplay" class="min-w-[68px] text-center px-3 py-1.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-black text-lg sm:text-xl tabular-nums">
-                  15s
-                </div>
+              <div id="qTimerDisplay" class="min-w-[68px] text-center px-3 py-1.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-black text-lg sm:text-xl tabular-nums">
+                15s
               </div>
             </div>
 
-            <div class="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-white/5">
-              <div id="qTimerBar" class="h-full w-full bg-gradient-to-l from-cyan-400 via-purple-500 to-pink-500 transition-all duration-100"></div>
+            <!-- Timer Bar -->
+            <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-white/10">
+              <div id="qTimerBar" class="h-full rounded-full transition-all duration-100 ease-linear" style="width:100%; background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);"></div>
             </div>
 
             <!-- Power-Ups -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
-              <button id="pu5050Btn" type="button" class="p-2.5 sm:p-3 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/35 text-cyan-200 text-xs font-black flex flex-col sm:flex-row items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                <span class="text-base">✂️</span>
-                <span>حذف إجابتين</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="pu5050Btn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/35 text-cyan-200 text-xs font-black transition disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                ✂️ حذف إجابتين
               </button>
-              <button id="puDoubleBtn" type="button" class="p-2.5 sm:p-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-black flex flex-col sm:flex-row items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                <span class="text-base">✨</span>
-                <span>نقاط 2x</span>
+              <button id="puDoubleBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/35 text-amber-200 text-xs font-black transition disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                ✨ نقاط 2x
               </button>
-              <button id="puTimeBtn" type="button" class="p-2.5 sm:p-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-black flex flex-col sm:flex-row items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                <span class="text-base">⏳</span>
-                <span>+5 ثوانٍ</span>
+              <button id="puTimeBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-400/35 text-emerald-200 text-xs font-black transition disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                ⏳ +5 ثوانٍ
               </button>
             </div>
 
-            <div class="py-1">
-              <h2 id="qPromptText" class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug">
+            <!-- Question Text -->
+            <div class="py-4 px-2 sm:px-4 text-center">
+              <h2 id="qPromptText" class="text-xl sm:text-2xl md:text-3xl font-black text-white leading-relaxed">
                 جاري تحميل السؤال...
               </h2>
             </div>
 
-            <div id="qChoicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            <!-- Options Grid -->
+            <div id="qChoicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-            <div id="qResultBanner" class="hidden rounded-2xl p-4 border">
+            <!-- Result Banner -->
+            <div id="qResultBanner" class="hidden rounded-2xl p-4 border space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div id="qResultTitle" class="font-black text-base sm:text-lg"></div>
+                <div id="qResultTitle" class="font-black text-sm sm:text-base text-white"></div>
                 <div id="qResultScorePill" class="font-black text-xs sm:text-sm px-3 py-1 rounded-xl"></div>
               </div>
-              <p id="qResultInfo" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+              <p id="qResultInfo" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
             </div>
 
-            <div id="qNextControls" class="hidden pt-2 flex flex-wrap items-center justify-between gap-3">
-              <span id="qAutoNextLabel" class="text-xs text-slate-400"></span>
-              <button id="qNextBtn" type="button" class="px-6 py-3 rounded-2xl btn-neon text-white font-black text-sm sm:text-base flex items-center gap-2 cursor-pointer">
-                <span id="qNextBtnText">السؤال التالي</span>
-                <span>⬅️</span>
+            <!-- Next Controls -->
+            <div id="qNextControls" class="hidden pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+              <span id="qAutoNextLabel" class="text-xs text-slate-400 font-bold">جاري الانتقال تلقائياً...</span>
+              <button id="qNextBtn" type="button" class="hidden px-6 py-2.5 rounded-2xl btn-neon text-white text-sm font-black cursor-pointer">
+                <span id="qNextBtnText">السؤال التالي</span> ←
               </button>
+            </div>
+          </div>
+
+          <!-- Reactions Bar -->
+          <div class="glass-box rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-400 font-bold">أرسل تفاعلاً مباشراً للغرفة:</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-emoji="🔥" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition cursor-pointer">🔥</button>
+              <button type="button" data-emoji="👏" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition cursor-pointer">👏</button>
+              <button type="button" data-emoji="😂" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition cursor-pointer">😂</button>
+              <button type="button" data-emoji="😱" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition cursor-pointer">😱</button>
+              <button type="button" data-emoji="⚡" class="emoji-send-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg transition cursor-pointer">⚡</button>
             </div>
           </div>
         </div>
 
-        <!-- Live Leaderboard & Emoji Bar -->
-        <aside class="lg:col-span-4 space-y-4">
-          <div class="glass-box rounded-3xl p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
-                <span>🏆</span> ترتيب المراكز المباشر
-              </h3>
-              <span id="answeredCountTag" class="text-xs font-bold text-cyan-300">0 أجابوا</span>
-            </div>
-            <div id="liveStandingsList" class="space-y-2.5"></div>
+        <!-- Live Leaderboard -->
+        <aside class="lg:col-span-4 glass-box rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h3 class="text-base font-black text-amber-300 flex items-center gap-1.5">
+              <span>🏆</span> الترتيب المباشر
+            </h3>
+            <span id="answeredCountTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 border border-white/10 text-cyan-200">
+              0 / 0 أجابوا
+            </span>
           </div>
-
-          <div class="glass-box rounded-3xl p-4 space-y-2.5">
-            <div class="text-xs font-black text-slate-300 flex items-center justify-between">
-              <span>💬 ابعث تفاعلاً للغرفة:</span>
-              <span class="text-[11px] text-slate-400">يظهر للجميع</span>
-            </div>
-            <div class="grid grid-cols-5 gap-2">
-              <button type="button" data-emoji="🔥" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90 cursor-pointer">🔥</button>
-              <button type="button" data-emoji="👏" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90 cursor-pointer">👏</button>
-              <button type="button" data-emoji="😂" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90 cursor-pointer">😂</button>
-              <button type="button" data-emoji="😱" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90 cursor-pointer">😱</button>
-              <button type="button" data-emoji="⚡" class="emoji-send-btn py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xl transition active:scale-90 cursor-pointer">⚡</button>
-            </div>
-          </div>
+          <div id="liveStandingsList" class="space-y-2.5 max-h-[60vh] overflow-y-auto pl-1"></div>
         </aside>
-
       </div>
     </section>
 
     <!-- ==================== SCREEN 4: PODIUM ==================== -->
     <section id="podiumSection" class="hidden space-y-6 animate-pop">
-      <div class="glass-box neon-card rounded-3xl p-5 sm:p-8 text-center space-y-6">
-        <div>
-          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
-            🎊 انتهى السباق بنجاح!
+      <div class="glass-box neon-card rounded-3xl p-5 sm:p-8 space-y-6 text-center">
+        <div class="space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-400/35">
+            🎉 انتهت الجولة بنجاح!
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-white">منصة التتويج والمراكز النهائية</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">الترتيب النهائي والأوسمة الخاصة بالأبطال</p>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">منصة التتويج النهائية</h2>
         </div>
 
-        <div id="specialBadgesStrip" class="flex flex-wrap items-center justify-center gap-3"></div>
-        <div id="podiumTopThree" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-2"></div>
+        <!-- Special Badges -->
+        <div id="specialBadgesStrip" class="flex flex-wrap items-center justify-center gap-2.5"></div>
 
-        <div class="text-right pt-2">
-          <h3 class="text-base sm:text-lg font-black text-cyan-300 mb-3">📋 جدول الترتيب والإحصائيات الكامل</h3>
-          <div class="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/75">
-            <table class="w-full text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-white/10 text-slate-400">
-                  <th class="py-3 px-4 text-right">المركز</th>
-                  <th class="py-3 px-4 text-right">المتسابق</th>
-                  <th class="py-3 px-4 text-center">الدقة</th>
-                  <th class="py-3 px-4 text-center">أسرع زمن</th>
-                  <th class="py-3 px-4 text-center">مرات «الأسرع ⚡»</th>
-                  <th class="py-3 px-4 text-center">أطول سلسلة 🔥</th>
-                  <th class="py-3 px-4 text-left">النقاط</th>
-                </tr>
-              </thead>
-              <tbody id="podiumTableBody" class="divide-y divide-white/5"></tbody>
-            </table>
-          </div>
+        <!-- Top 3 Podium -->
+        <div id="podiumTopThree" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end max-w-4xl mx-auto"></div>
+
+        <!-- Full Table -->
+        <div class="glass-box rounded-2xl border border-white/10 overflow-x-auto text-right">
+          <table class="w-full text-xs sm:text-sm min-w-[540px]">
+            <thead class="bg-slate-900/90 text-slate-300 border-b border-white/10">
+              <tr>
+                <th class="py-3 px-4 font-black">المركز</th>
+                <th class="py-3 px-4 font-black">اللاعب</th>
+                <th class="py-3 px-4 font-black text-center">الدقة</th>
+                <th class="py-3 px-4 font-black text-center">أسرع زمن</th>
+                <th class="py-3 px-4 font-black text-center">أول إجابة</th>
+                <th class="py-3 px-4 font-black text-center">أطول سلسلة</th>
+                <th class="py-3 px-4 font-black text-left">النقاط</th>
+              </tr>
+            </thead>
+            <tbody id="podiumTableBody" class="divide-y divide-white/5"></tbody>
+          </table>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button id="replayMatchBtn" type="button" class="px-7 py-3.5 rounded-2xl btn-neon text-white font-black text-sm sm:text-base cursor-pointer">
-            🔄 جولة جديدة بنفس الغرفة
+            🔁 إعادة جولة جديدة
           </button>
-          <button id="returnHomeBtn" type="button" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-200 font-extrabold text-sm sm:text-base transition cursor-pointer">
-            🏠 الصفحة الرئيسية
+          <button id="returnHomeBtn" type="button" class="px-7 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-black text-sm sm:text-base cursor-pointer">
+            🏠 العودة للرئيسية
           </button>
         </div>
       </div>
@@ -678,7 +648,7 @@
     (function () {
       "use strict";
 
-      // ==================== FIREBASE CONFIG ====================
+      // ==================== FIREBASE CONFIG (مضبوطة على مشروعك بالضبط) ====================
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyBvuEaLHpDpZmPVWEDoFpJTGNsC2G6e5hY",
         authDomain: "questions-9dd1d.firebaseapp.com",
@@ -686,131 +656,94 @@
         projectId: "questions-9dd1d",
         storageBucket: "questions-9dd1d.firebasestorage.app",
         messagingSenderId: "396097754877",
-        appId: "1:396097754877:web:60cc378f4bcab4d7bcd094",
-        measurementId: "G-HXSQT5VH7G"
+        appId: "1:396097754877:web:60cc378f4bcab4d7bcd094"
       };
 
-      // ==================== 108 FUN GENERAL KNOWLEDGE QUESTIONS ====================
+      // ==================== 72 FUN GENERAL KNOWLEDGE QUESTIONS ====================
       const QUESTIONS = [
-        // 1. ثقافة عامة ومعلومات غريبة وممتعة (culture) - 18
+        // ثقافة عامة ومعلومات غريبة (culture) - 12
         { id: "c1", category: "culture", categoryLabel: "ثقافة عامة", question: "كم عدد قلوب الأخطبوط؟", options: ["قلب واحد", "قلبان", "3 قلوب", "4 قلوب"], correctIndex: 2, fact: "يمتلك الأخطبوط 3 قلوب ودمه لونه أزرق!" },
         { id: "c2", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو الطائر الوحيد الذي يستطيع الطيران إلى الخلف؟", options: ["النسر", "الطنان", "الببغاء", "السنونو"], correctIndex: 1, fact: "طائر الطنان يرفرف بجناحيه بسرعة مذهلة تمكّنه من الطيران للخلف." },
         { id: "c3", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هي المادة الغذائية الطبيعية التي لا تفسد أبداً مهما طال الزمن؟", options: ["الأرز", "العسل الطبيعي", "زيت الزيتون", "السكر"], correctIndex: 1, fact: "عُثر على عسل صالح للأكل في مقابر الفراعنة عمره آلاف السنين!" },
-        { id: "c4", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو لون لسان الزرافة؟", options: ["وردي", "أزرق مائل للأسود", "أحمر", "أصفر"], correctIndex: 1, fact: "اللون الداكن يحمي لسان الزرافة الطويل من حروق الشمس أثناء الأكل." },
+        { id: "c4", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو لون لسان الزرافة؟", options: ["وردي", "أزرق مائل للأسود", "أحمر", "أصفر"], correctIndex: 1, fact: "اللون الداكن يحمي لسان الزرافة من حروق الشمس أثناء الأكل." },
         { id: "c5", category: "culture", categoryLabel: "ثقافة عامة", question: "أي حيوان ثديي لا يستطيع القفز إطلاقاً؟", options: ["الفيل", "الدب", "الحصان", "فرس النهر"], correctIndex: 0, fact: "الفيل هو الحيوان الثديي الوحيد الذي لا يستطيع القفز." },
         { id: "c6", category: "culture", categoryLabel: "ثقافة عامة", question: "كم عدد ألوان قوس قزح الأساسية؟", options: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], correctIndex: 2, fact: "تبدأ بالأحمر وتنتهي بالبنفسجي." },
-        { id: "c7", category: "culture", categoryLabel: "ثقافة عامة", question: "كم عدد أيام السنة الكبيسة؟", options: ["364 يوماً", "365 يوماً", "366 يوماً", "367 يوماً"], correctIndex: 2, fact: "تأتي كل 4 سنوات ويكون شهر فبراير فيها 29 يوماً." },
-        { id: "c8", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو المشروب الأكثر استهلاكاً في العالم بعد الماء؟", options: ["القهوة", "الشاي", "العصير", "الحليب"], correctIndex: 1, fact: "الشاي هو المشروب الأول عالمياً بعد الماء مباشرة." },
-        { id: "c9", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو أسرع طائر في العالم عند الانقضاض؟", options: ["صقر الشاهين", "النعامة", "العقاب", "البوم"], correctIndex: 0, fact: "تتجاوز سرعة صقر الشاهين 320 كم/ساعة أثناء الانقضاض!" },
-        { id: "c10", category: "culture", categoryLabel: "ثقافة عامة", question: "كم عدد أرجل العنكبوت؟", options: ["6 أرجل", "8 أرجل", "10 أرجل", "12 رجلاً"], correctIndex: 1, fact: "العناكب ليست حشرات ولديها 8 أرجل." },
-        { id: "c11", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو الصوت الذي يصدره الضفدع؟", options: ["نقيق", "صهيل", "فحيح", "هديل"], correctIndex: 0, fact: "يُسمى صوت الضفدع في اللغة العربية نقيقاً." },
-        { id: "c12", category: "culture", categoryLabel: "ثقافة عامة", question: "أي عضو في جسم الإنسان لا يتوقف عن النمو طوال الحياة؟", options: ["القلب", "الأنف والأذن", "العين", "الدماغ"], correctIndex: 1, fact: "الأنف والأذنان يستمران في التمدد والنمو البطيء مع التقدم بالعمر." },
-        { id: "c13", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هي أكبر حاسة يستخدمها الكلب للتعرف على العالم؟", options: ["النظر", "الشم", "السمع", "التذوق"], correctIndex: 1, fact: "حاسة الشم عند الكلب أقوى بعشرات الآلاف من المرات من الإنسان." },
-        { id: "c14", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو الحيوان الذي ينام وإحدى عينيه مفتوحة؟", options: ["الدلفين", "القط", "البقرة", "القرد"], correctIndex: 0, fact: "الدلفين يُريح نصف دماغه في كل مرة ويبقي عيناً مفتوحة للحذر." },
-        { id: "c15", category: "culture", categoryLabel: "ثقافة عامة", question: "كم عدد أسنان الإنسان البالغ الطبيعية؟", options: ["28 سناً", "30 سناً", "32 سناً", "36 سناً"], correctIndex: 2, fact: "بما فيها ضروس العقل الأربعة." },
-        { id: "c16", category: "culture", categoryLabel: "ثقافة عامة", question: "أي كوكب يُلقب بـ «الكوكب الأحمر»؟", options: ["الزهرة", "المريخ", "المشتري", "زحل"], correctIndex: 1, fact: "بسبب وجود أكسيد الحديد (الصدأ) بكميات كبيرة على سطحه." },
-        { id: "c17", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو الشيء الذي يُقاس بالقيراط؟", options: ["الخشب", "الألماس والذهب", "المياه", "الورق"], correctIndex: 1, fact: "القيراط وحدة لوزن الأحجار الكريمة ونقاء الذهب." },
-        { id: "c18", category: "culture", categoryLabel: "ثقافة عامة", question: "كم دقيقة توجد في اليوم الكامل (24 ساعة)؟", options: ["1200 دقيقة", "1440 دقيقة", "1500 دقيقة", "1680 دقيقة"], correctIndex: 1, fact: "24 × 60 = 1440 دقيقة في اليوم الواحد." },
+        { id: "c7", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو المشروب الأكثر استهلاكاً في العالم بعد الماء؟", options: ["القهوة", "الشاي", "العصير", "الحليب"], correctIndex: 1, fact: "الشاي هو المشروب الأول عالمياً بعد الماء مباشرة." },
+        { id: "c8", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو أسرع طائر في العالم عند الانقضاض؟", options: ["صقر الشاهين", "النعامة", "العقاب", "البوم"], correctIndex: 0, fact: "تتجاوز سرعة صقر الشاهين 320 كم/ساعة أثناء الانقضاض!" },
+        { id: "c9", category: "culture", categoryLabel: "ثقافة عامة", question: "كم عدد أرجل العنكبوت؟", options: ["6 أرجل", "8 أرجل", "10 أرجل", "12 رجلاً"], correctIndex: 1, fact: "العناكب ليست حشرات ولديها 8 أرجل." },
+        { id: "c10", category: "culture", categoryLabel: "ثقافة عامة", question: "أي كوكب يُلقب بـ «الكوكب الأحمر»؟", options: ["الزهرة", "المريخ", "المشتري", "زحل"], correctIndex: 1, fact: "بسبب وجود أكسيد الحديد (الصدأ) بكميات كبيرة على سطحه." },
+        { id: "c11", category: "culture", categoryLabel: "ثقافة عامة", question: "ما هو الحيوان الذي ينام وإحدى عينيه مفتوحة؟", options: ["الدلفين", "القط", "البقرة", "القرد"], correctIndex: 0, fact: "الدلفين يُريح نصف دماغه في كل مرة ويبقي عيناً مفتوحة." },
+        { id: "c12", category: "culture", categoryLabel: "ثقافة عامة", question: "كم دقيقة توجد في اليوم الكامل (24 ساعة)؟", options: ["1200 دقيقة", "1440 دقيقة", "1500 دقيقة", "1680 دقيقة"], correctIndex: 1, fact: "24 × 60 = 1440 دقيقة في اليوم الواحد." },
 
-        // 2. ألغاز وذكاء وسرعة بديهة (riddles) - 18
+        // ألغاز وذكاء وسرعة بديهة (riddles) - 12
         { id: "r1", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي كلما أخذت منه كبر؟", options: ["الحفرة", "العمر", "البالون", "الظل"], correctIndex: 0, fact: "كلما أخذت تراباً من الحفرة زاد حجمها!" },
         { id: "r2", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟", options: ["السحاب", "الساعة", "النهر", "الهواء"], correctIndex: 0, fact: "السحاب يمشي في السماء ويمطر!" },
-        { id: "r3", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يكتب ولا يقرأ؟", options: ["الكتاب", "القلم", "الهاتف", "السبورة"], correctIndex: 1, fact: "القلم يكتب كل شيء لكنه لا يقرأ!" },
-        { id: "r4", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "أيهما أثقل: كيلو حديد أم كيلو قطن؟", options: ["كيلو الحديد", "كيلو القطن", "متساويان في الوزن", "حسب الحرارة"], correctIndex: 2, fact: "كلاهما يزن 1 كيلوغرام بالضبط!" },
-        { id: "r5", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي كلما زاد نقص؟", options: ["المال", "العمر", "العلم", "الوقت"], correctIndex: 1, fact: "كلما زادت سنين عمرك نقص ما تبقى منه." },
-        { id: "r6", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي له أسنان ولا يعض؟", options: ["المشط", "المنشار", "المفتاح", "الكلب"], correctIndex: 0, fact: "المشط له أسنان ولا يعض أبداً." },
-        { id: "r7", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يدخل مبلولاً ويخرج ناشفاً؟", options: ["الخبز في الفرن", "المنديل", "السمك", "المطر"], correctIndex: 0, fact: "العجين يدخل الفرن رطباً ويخرج خبزاً جافاً!" },
-        { id: "r8", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "إذا كنت في سباق وتجاوزت المتسابق الثاني، فما هو ترتيبك؟", options: ["الأول", "الثاني", "الثالث", "الرابع"], correctIndex: 1, fact: "أنت تأخذ مكان من تجاوزته، أي المركز الثاني!" },
-        { id: "r9", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يرى كل شيء وليس له عيون؟", options: ["المرآة", "الكاميرا", "الشمس", "القمر"], correctIndex: 0, fact: "المرآة تعكس كل ما أمامها بدون عيون." },
-        { id: "r10", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "كم شهراً في السنة يحتوي على 28 يوماً؟", options: ["شهر واحد فقط", "6 أشهر", "كل الشهور (12)", "لا يوجد"], correctIndex: 2, fact: "كل شهور السنة الـ 12 بها 28 يوماً على الأقل!" },
-        { id: "r11", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الباب الذي لا يمكن فتحه أبداً؟", options: ["الباب المفتوح", "الباب الحديدي", "الباب السري", "باب الخزنة"], correctIndex: 0, fact: "الباب المفتوح بالفعل لا يمكن فتحه!" },
-        { id: "r12", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يُكسر بمجرد أن تنطق اسمه؟", options: ["الزجاج", "الصمت", "الوعد", "السر"], correctIndex: 1, fact: "الصمت ينكسر فور أن تتكلم." },
-        { id: "r13", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو البيت الذي ليس له أبواب ولا نوافذ؟", options: ["بيت الشعر", "بيت العنكبوت", "بيت النمل", "الخيمة"], correctIndex: 0, fact: "بيت الشعر سطر في قصيدة وليس له أبواب!" },
-        { id: "r14", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي إذا وضعته في الثلاجة لا يبرد؟", options: ["الفلفل الحار", "الماء", "الحديد", "الزيت"], correctIndex: 0, fact: "الفلفل الحار يبقى حاراً بطعمه!" },
-        { id: "r15", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يجري ولا يستطيع المشي؟", options: ["الماء", "الحصان", "السيارة", "القطار"], correctIndex: 0, fact: "الماء يجري في النهر لكنه لا يمشي بأقدام." },
-        { id: "r16", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "له عقارب لكنه لا يلدغ ولا يخيف أحداً، ما هو؟", options: ["الساعة", "البوصلة", "العقرب المائي", "الميزان"], correctIndex: 0, fact: "عقارب الساعة تتحرك فقط لتخبرنا بالوقت." },
-        { id: "r17", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يحملك وتحمله في نفس الوقت؟", options: ["الحذاء", "الحقيبة", "الكرسي", "الدراجة"], correctIndex: 0, fact: "الحذاء يحمل قدمك وأنت تحمله معك في كل خطوة!" },
-        { id: "r18", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي ينبض بلا قلب؟", options: ["الساعة", "المصباح", "الباب", "الهاتف"], correctIndex: 0, fact: "صوت الساعة (تك تك) يشبه النبض." },
+        { id: "r3", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "أيهما أثقل: كيلو حديد أم كيلو قطن؟", options: ["كيلو الحديد", "كيلو القطن", "متساويان في الوزن", "حسب الحرارة"], correctIndex: 2, fact: "كلاهما يزن 1 كيلوغرام بالضبط!" },
+        { id: "r4", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي كلما زاد نقص؟", options: ["المال", "العمر", "العلم", "الوقت"], correctIndex: 1, fact: "كلما زادت سنين عمرك نقص ما تبقى منه." },
+        { id: "r5", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي له أسنان ولا يعض؟", options: ["المشط", "المنشار", "المفتاح", "الكلب"], correctIndex: 0, fact: "المشط له أسنان ولا يعض أبداً." },
+        { id: "r6", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "إذا كنت في سباق وتجاوزت المتسابق الثاني، فما هو ترتيبك؟", options: ["الأول", "الثاني", "الثالث", "الرابع"], correctIndex: 1, fact: "أنت تأخذ مكان من تجاوزته، أي المركز الثاني!" },
+        { id: "r7", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "كم شهراً في السنة يحتوي على 28 يوماً؟", options: ["شهر واحد فقط", "6 أشهر", "كل الشهور (12)", "لا يوجد"], correctIndex: 2, fact: "كل شهور السنة الـ 12 بها 28 يوماً على الأقل!" },
+        { id: "r8", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الباب الذي لا يمكن فتحه أبداً؟", options: ["الباب المفتوح", "الباب الحديدي", "الباب السري", "باب الخزنة"], correctIndex: 0, fact: "الباب المفتوح بالفعل لا يمكن فتحه!" },
+        { id: "r9", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يُكسر بمجرد أن تنطق اسمه؟", options: ["الزجاج", "الصمت", "الوعد", "السر"], correctIndex: 1, fact: "الصمت ينكسر فور أن تتكلم." },
+        { id: "r10", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي إذا وضعته في الثلاجة لا يبرد؟", options: ["الفلفل الحار", "الماء", "الحديد", "الزيت"], correctIndex: 0, fact: "الفلفل الحار يبقى حاراً بطعمه!" },
+        { id: "r11", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "ما هو الشيء الذي يحملك وتحمله في نفس الوقت؟", options: ["الحذاء", "الحقيبة", "الكرسي", "الدراجة"], correctIndex: 0, fact: "الحذاء يحمل قدمك وأنت تحمله معك!" },
+        { id: "r12", category: "riddles", categoryLabel: "ألغاز وذكاء", question: "له عقارب لكنه لا يلدغ ولا يخيف أحداً، ما هو؟", options: ["الساعة", "البوصلة", "العقرب المائي", "الميزان"], correctIndex: 0, fact: "عقارب الساعة تتحرك لتخبرنا بالوقت فقط." },
 
-        // 3. دول وعواصم ومعالم سياحية (world) - 18
+        // دول وعواصم ومعالم سياحية (world) - 12
         { id: "w1", category: "world", categoryLabel: "دول ومعالم", question: "في أي دولة يقع برج إيفل الشهير؟", options: ["إيطاليا", "فرنسا", "إسبانيا", "ألمانيا"], correctIndex: 1, fact: "يقع برج إيفل في قلب العاصمة الفرنسية باريس." },
         { id: "w2", category: "world", categoryLabel: "دول ومعالم", question: "ما هي أكبر دولة عربية من حيث المساحة؟", options: ["مصر", "الجزائر", "السعودية", "المغرب"], correctIndex: 1, fact: "الجزائر أكبر دولة عربية وأفريقية مساحةً." },
         { id: "w3", category: "world", categoryLabel: "دول ومعالم", question: "في أي دولة يقع برج بيزا المائل؟", options: ["اليونان", "إيطاليا", "تركيا", "البرتغال"], correctIndex: 1, fact: "يقع في مدينة بيزا الإيطالية." },
         { id: "w4", category: "world", categoryLabel: "دول ومعالم", question: "أي مدينة عربية تُلقب بـ «عروس البحر الأحمر»؟", options: ["الإسكندرية", "جدة", "العقبة", "بورتسودان"], correctIndex: 1, fact: "تُلقب مدينة جدة السعودية بعروس البحر الأحمر." },
         { id: "w5", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عاصمة دولة الإمارات العربية المتحدة؟", options: ["دبي", "أبوظبي", "الشارقة", "عجمان"], correctIndex: 1, fact: "أبوظبي هي العاصمة الرسمية لدولة الإمارات." },
-        { id: "w6", category: "world", categoryLabel: "دول ومعالم", question: "في أي مدينة يقع تمثال الحرية؟", options: ["واشنطن", "نيويورك", "لوس أنجلوس", "شيكاغو"], correctIndex: 1, fact: "يقع في ميناء نيويورك بالولايات المتحدة." },
-        { id: "w7", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عملة دولة اليابان؟", options: ["الدولار", "الين", "اليورو", "البيزو"], correctIndex: 1, fact: "الين الياباني هو العملة الرسمية لليابان." },
-        { id: "w8", category: "world", categoryLabel: "دول ومعالم", question: "أين تقع مدينة البتراء الأثرية الوردية؟", options: ["فلسطين", "الأردن", "عُمان", "تونس"], correctIndex: 1, fact: "منحوتة في الصخر جنوب المملكة الأردنية." },
-        { id: "w9", category: "world", categoryLabel: "دول ومعالم", question: "ما هي الدولة التي يُطلق عليها «بلاد الرافدين»؟", options: ["سوريا", "العراق", "لبنان", "اليمن"], correctIndex: 1, fact: "نسبة إلى نهري دجلة والفرات." },
-        { id: "w10", category: "world", categoryLabel: "دول ومعالم", question: "ما هي أكبر قارة في العالم مساحة وسكاناً؟", options: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], correctIndex: 1, fact: "قارة آسيا هي الأكبر على الإطلاق." },
-        { id: "w11", category: "world", categoryLabel: "دول ومعالم", question: "ما هو أطول نهر في العالم؟", options: ["نهر النيل", "نهر الأمازون", "نهر الفرات", "نهر الدانوب"], correctIndex: 0, fact: "يمر نهر النيل عبر 11 دولة أفريقية." },
-        { id: "w12", category: "world", categoryLabel: "دول ومعالم", question: "أي دولة تُعرف بـ «بلاد السامبا»؟", options: ["الأرجنتين", "البرازيل", "إسبانيا", "البرتغال"], correctIndex: 1, fact: "البرازيل مشهورة بالسامبا وكرة القدم." },
-        { id: "w13", category: "world", categoryLabel: "دول ومعالم", question: "في أي دولة يقع برج خليفة أطول برج في العالم؟", options: ["قطر", "الإمارات", "السعودية", "الكويت"], correctIndex: 1, fact: "يقع في دبي ويبلغ ارتفاعه 828 متراً." },
-        { id: "w14", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عاصمة إسبانيا؟", options: ["برشلونة", "مدريد", "إشبيلية", "فالنسيا"], correctIndex: 1, fact: "مدريد هي عاصمة إسبانيا وأكبر مدنها." },
-        { id: "w15", category: "world", categoryLabel: "دول ومعالم", question: "في أي دولة يقع معلم تاج محل الشهير؟", options: ["باكستان", "الهند", "إندونيسيا", "ماليزيا"], correctIndex: 1, fact: "يقع تاج محل في مدينة أغرا بالهند." },
-        { id: "w16", category: "world", categoryLabel: "دول ومعالم", question: "أي مدينة أوروبية تُلقب بـ «مدينة الضباب»؟", options: ["باريس", "لندن", "روما", "أمستردام"], correctIndex: 1, fact: "تشتهر لندن بطقسها الضبابي والممطر." },
-        { id: "w17", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عاصمة المغرب؟", options: ["الدار البيضاء", "الرباط", "مراكش", "فاس"], correctIndex: 1, fact: "الرباط هي العاصمة الرسمية للمملكة المغربية." },
-        { id: "w18", category: "world", categoryLabel: "دول ومعالم", question: "أي دولة تشتهر بالجبن السويسري والساعات الفاخرة؟", options: ["ألمانيا", "سويسرا", "بلجيكا", "النمسا"], correctIndex: 1, fact: "سويسرا رمز عالمي للدقة في صناعة الساعات." },
+        { id: "w6", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عملة دولة اليابان؟", options: ["الدولار", "الين", "اليورو", "البيزو"], correctIndex: 1, fact: "الين الياباني هو العملة الرسمية لليابان." },
+        { id: "w7", category: "world", categoryLabel: "دول ومعالم", question: "أين تقع مدينة البتراء الأثرية الوردية؟", options: ["فلسطين", "الأردن", "عُمان", "تونس"], correctIndex: 1, fact: "منحوتة في الصخر جنوب المملكة الأردنية." },
+        { id: "w8", category: "world", categoryLabel: "دول ومعالم", question: "ما هو أطول نهر في العالم؟", options: ["نهر النيل", "نهر الأمازون", "نهر الفرات", "نهر الدانوب"], correctIndex: 0, fact: "يمر نهر النيل عبر 11 دولة أفريقية." },
+        { id: "w9", category: "world", categoryLabel: "دول ومعالم", question: "في أي دولة يقع برج خليفة أطول برج في العالم؟", options: ["قطر", "الإمارات", "السعودية", "الكويت"], correctIndex: 1, fact: "يقع في دبي ويبلغ ارتفاعه 828 متراً." },
+        { id: "w10", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عاصمة إسبانيا؟", options: ["برشلونة", "مدريد", "إشبيلية", "فالنسيا"], correctIndex: 1, fact: "مدريد هي عاصمة إسبانيا وأكبر مدنها." },
+        { id: "w11", category: "world", categoryLabel: "دول ومعالم", question: "في أي دولة يقع معلم تاج محل الشهير؟", options: ["باكستان", "الهند", "إندونيسيا", "ماليزيا"], correctIndex: 1, fact: "يقع تاج محل في مدينة أغرا بالهند." },
+        { id: "w12", category: "world", categoryLabel: "دول ومعالم", question: "ما هي عاصمة المغرب؟", options: ["الدار البيضاء", "الرباط", "مراكش", "فاس"], correctIndex: 1, fact: "الرباط هي العاصمة الرسمية للمملكة المغربية." },
 
-        // 4. رياضة وكرة قدم عالمية وعربية (sports) - 18
+        // رياضة وكرة قدم (sports) - 12
         { id: "s1", category: "sports", categoryLabel: "رياضة", question: "كم عدد لاعبي فريق كرة القدم الأساسيين داخل الملعب؟", options: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], correctIndex: 2, fact: "بما فيهم حارس المرمى." },
         { id: "s2", category: "sports", categoryLabel: "رياضة", question: "أي منتخب فاز بكأس العالم 2022 في قطر؟", options: ["فرنسا", "الأرجنتين", "البرازيل", "المغرب"], correctIndex: 1, fact: "تُوجت الأرجنتين بقيادة ليونيل ميسي." },
-        { id: "s3", category: "sports", categoryLabel: "رياضة", question: "أي منتخب عربي وصل لنصف نهائي كأس العالم لأول مرة في التاريخ؟", options: ["مصر", "المغرب", "السعودية", "الجزائر"], correctIndex: 1, fact: "أسود الأطلس (المغرب) حققوا إنجازاً تاريخياً في مونديال 2022." },
+        { id: "s3", category: "sports", categoryLabel: "رياضة", question: "أي منتخب عربي وصل لنصف نهائي كأس العالم لأول مرة في التاريخ؟", options: ["مصر", "المغرب", "السعودية", "الجزائر"], correctIndex: 1, fact: "أسود الأطلس حققوا إنجازاً تاريخياً في مونديال 2022." },
         { id: "s4", category: "sports", categoryLabel: "رياضة", question: "أي دولة فازت بأكبر عدد من بطولات كأس العالم لكرة القدم؟", options: ["ألمانيا", "إيطاليا", "البرازيل", "الأرجنتين"], correctIndex: 2, fact: "البرازيل تتصدر برصيد 5 كؤوس عالم." },
         { id: "s5", category: "sports", categoryLabel: "رياضة", question: "كم عدد حلقات شعار الألعاب الأولمبية؟", options: ["4 حلقات", "5 حلقات", "6 حلقات", "7 حلقات"], correctIndex: 1, fact: "تمثل قارات العالم المأهولة." },
-        { id: "s6", category: "sports", categoryLabel: "رياضة", question: "في كرة السلة، كم نقطة تُحتسب للرمية من خارج القوس؟", options: ["نقطة واحدة", "نقطتان", "3 نقاط", "4 نقاط"], correctIndex: 2, fact: "تُعرف بالرمية الثلاثية." },
-        { id: "s7", category: "sports", categoryLabel: "رياضة", question: "كم عدد مربعات رقعة الشطرنج؟", options: ["32 مربعاً", "48 مربعاً", "64 مربعاً", "100 مربع"], correctIndex: 2, fact: "8 صفوف × 8 أعمدة = 64 مربعاً." },
-        { id: "s8", category: "sports", categoryLabel: "رياضة", question: "ما هو النادي الأكثر تتويجاً بدوري أبطال أوروبا؟", options: ["برشلونة", "ريال مدريد", "ميلان", "بايرن ميونخ"], correctIndex: 1, fact: "ريال مدريد يتصدر القائمة بفارق كبير." },
-        { id: "s9", category: "sports", categoryLabel: "رياضة", question: "ما هو النادي الأكثر تتويجاً بدوري أبطال أفريقيا؟", options: ["الزمالك", "الأهلي المصري", "الترجي", "الوداد"], correctIndex: 1, fact: "النادي الأهلي المصري يتربع على عرش البطولة الأفريقية." },
-        { id: "s10", category: "sports", categoryLabel: "رياضة", question: "ما هو لقب اللاعب المصري محمد صلاح؟", options: ["الأسطورة", "فخر العرب", "المدفعجي", "العندليب"], correctIndex: 1, fact: "يُلقب محمد صلاح بفخر العرب ونجم ليفربول." },
-        { id: "s11", category: "sports", categoryLabel: "رياضة", question: "في أي رياضة نستخدم مصطلح «ضربة قاضية» (Knockout)؟", options: ["التنس", "الملاكمة", "السباحة", "الجولف"], correctIndex: 1, fact: "تُنهي نزال الملاكمة فوراً." },
-        { id: "s12", category: "sports", categoryLabel: "رياضة", question: "كم مدة شوطي مباراة كرة القدم الأصليين بدون وقت بدل ضائع؟", options: ["60 دقيقة", "80 دقيقة", "90 دقيقة", "100 دقيقة"], correctIndex: 2, fact: "كل شوط مدته 45 دقيقة." },
-        { id: "s13", category: "sports", categoryLabel: "رياضة", question: "ماذا يُطلق على تسجيل لاعب لـ 3 أهداف في مباراة واحدة؟", options: ["دبل", "هاتريك", "سوبر هاتريك", "ميجا"], correctIndex: 1, fact: "الهاتريك هو تسجيل 3 أهداف في لقاء واحد." },
-        { id: "s14", category: "sports", categoryLabel: "رياضة", question: "أي رياضة تُلعب على الجليد بمضارب وقرص أسود صغير؟", options: ["هوكي الجليد", "التزلج السريع", "البولينج", "الكريكيت"], correctIndex: 0, fact: "هوكي الجليد من أسرع وأقوى الرياضات الجماعية." },
-        { id: "s15", category: "sports", categoryLabel: "رياضة", question: "كم عدد لاعبي فريق الكرة الطائرة الأساسيين داخل الملعب؟", options: ["5 لاعبين", "6 لاعبين", "7 لاعبين", "8 لاعبين"], correctIndex: 1, fact: "يلعب كل فريق بـ 6 لاعبين على أرض الملعب." },
-        { id: "s16", category: "sports", categoryLabel: "رياضة", question: "في أي دولة أُقيمت أول ألعاب أولمبية حديثة عام 1896؟", options: ["فرنسا", "اليونان", "إنجلترا", "إيطاليا"], correctIndex: 1, fact: "أُقيمت في العاصمة اليونانية أثينا." },
-        { id: "s17", category: "sports", categoryLabel: "رياضة", question: "ما لون البطاقة التي تعني الطرد المباشر في كرة القدم؟", options: ["الأصفر", "الأحمر", "الأخضر", "الأزرق"], correctIndex: 1, fact: "البطاقة الحمراء تُخرج اللاعب فوراً." },
-        { id: "s18", category: "sports", categoryLabel: "رياضة", question: "ما هو أسرع أسلوب سباحة رسمي في الأولمبياد؟", options: ["السباحة الحرة", "سباحة الظهر", "سباحة الصدر", "الفراشة"], correctIndex: 0, fact: "السباحة الحرة (الكراول) هي الأسرع على الإطلاق." },
+        { id: "s6", category: "sports", categoryLabel: "رياضة", question: "كم عدد مربعات رقعة الشطرنج؟", options: ["32 مربعاً", "48 مربعاً", "64 مربعاً", "100 مربع"], correctIndex: 2, fact: "8 صفوف × 8 أعمدة = 64 مربعاً." },
+        { id: "s7", category: "sports", categoryLabel: "رياضة", question: "ما هو النادي الأكثر تتويجاً بدوري أبطال أوروبا؟", options: ["برشلونة", "ريال مدريد", "ميلان", "بايرن ميونخ"], correctIndex: 1, fact: "ريال مدريد يتصدر القائمة بفارق كبير." },
+        { id: "s8", category: "sports", categoryLabel: "رياضة", question: "ما هو النادي الأكثر تتويجاً بدوري أبطال أفريقيا؟", options: ["الزمالك", "الأهلي المصري", "الترجي", "الوداد"], correctIndex: 1, fact: "النادي الأهلي المصري يتربع على عرش البطولة." },
+        { id: "s9", category: "sports", categoryLabel: "رياضة", question: "ماذا يُطلق على تسجيل لاعب لـ 3 أهداف في مباراة واحدة؟", options: ["دبل", "هاتريك", "سوبر هاتريك", "ميجا"], correctIndex: 1, fact: "الهاتريك هو تسجيل 3 أهداف في لقاء واحد." },
+        { id: "s10", category: "sports", categoryLabel: "رياضة", question: "كم مدة شوطي مباراة كرة القدم الأصليين بدون وقت بدل ضائع؟", options: ["60 دقيقة", "80 دقيقة", "90 دقيقة", "100 دقيقة"], correctIndex: 2, fact: "كل شوط مدته 45 دقيقة." },
+        { id: "s11", category: "sports", categoryLabel: "رياضة", question: "كم عدد لاعبي فريق الكرة الطائرة الأساسيين داخل الملعب؟", options: ["5 لاعبين", "6 لاعبين", "7 لاعبين", "8 لاعبين"], correctIndex: 1, fact: "يلعب كل فريق بـ 6 لاعبين على أرض الملعب." },
+        { id: "s12", category: "sports", categoryLabel: "رياضة", question: "ما لون البطاقة التي تعني الطرد المباشر في كرة القدم؟", options: ["الأصفر", "الأحمر", "الأخضر", "الأزرق"], correctIndex: 1, fact: "البطاقة الحمراء تُخرج اللاعب فوراً." },
 
-        // 5. ألعاب وتقنية وإنترنت (tech_games) - 18
+        // ألعاب وتقنية يومية (tech_games) - 12
         { id: "t1", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم الشركة التي طوّرت نظام أندرويد (Android)؟", options: ["آبل", "جوجل", "مايكروسوفت", "سامسونج"], correctIndex: 1, fact: "جوجل هي المطوّر الرئيسي لنظام أندرويد." },
         { id: "t2", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هي أكثر لعبة فيديو مبيعاً في التاريخ؟", options: ["FIFA", "Minecraft", "Fortnite", "PUBG"], correctIndex: 1, fact: "تجاوزت ماينكرافت 300 مليون نسخة مباعة!" },
         { id: "t3", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو الاختصار الشائع لزر التراجع في الكمبيوتر؟", options: ["Ctrl + C", "Ctrl + V", "Ctrl + Z", "Ctrl + S"], correctIndex: 2, fact: "Ctrl + Z للتراجع عن آخر خطوة فوراً." },
         { id: "t4", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم الشركة المصنعة لهواتف آيفون (iPhone)؟", options: ["سامسونج", "آبل", "سوني", "هواوي"], correctIndex: 1, fact: "آبل أطلقت أول آيفون في عام 2007." },
-        { id: "t5", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم منصة البث المباشر الأشهر للألعاب والـ Gamers؟", options: ["تويتش (Twitch)", "لينكدإن", "بنترست", "ريديت"], correctIndex: 0, fact: "تويتش هو أكبر منصة لبث الألعاب عالمياً." },
+        { id: "t5", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم منصة البث المباشر الأشهر للألعاب؟", options: ["تويتش (Twitch)", "لينكدإن", "بنترست", "ريديت"], correctIndex: 0, fact: "تويتش هو أكبر منصة لبث الألعاب عالمياً." },
         { id: "t6", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "في لعبة PUBG، كم عدد اللاعبين في المباراة الكلاسيكية الواحدة؟", options: ["50 لاعباً", "75 لاعباً", "100 لاعب", "150 لاعباً"], correctIndex: 2, fact: "يهبط 100 لاعب على الجزيرة ليبقى فائز واحد!" },
         { id: "t7", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم المساعد الصوتي الذكي الخاص بشركة آبل؟", options: ["أليكسا", "سيري (Siri)", "كورتانا", "بيكسبي"], correctIndex: 1, fact: "سيري مدمج في أجهزة آيفون وآيباد وماك." },
         { id: "t8", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو جهاز الألعاب الشهير الذي تصنعه شركة سوني؟", options: ["Xbox", "PlayStation", "Nintendo Switch", "Steam Deck"], correctIndex: 1, fact: "سلسلة بلايستيشن من أشهر منصات الألعاب في العالم." },
-        { id: "t9", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ماذا يعني اختصار Wi-Fi الذي نستخدمه يومياً؟", options: ["شبكة لاسلكية", "كابل ضوئي", "بلوتوث سريع", "قمر صناعي"], correctIndex: 0, fact: "يتيح الاتصال بالإنترنت لاسلكياً عبر موجات الراديو." },
-        { id: "t10", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم التطبيق الذي تميز سابقاً بشعار طائر أزرق وتحول إلى X؟", options: ["إنستغرام", "تويتر (X)", "تيك توك", "سناب شات"], correctIndex: 1, fact: "تويتر أصبح الآن منصة X." },
-        { id: "t11", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو محرك البحث الأكثر استخداماً في العالم؟", options: ["بينج", "جوجل", "ياهو", "داك داك جو"], correctIndex: 1, fact: "يستقبل جوجل مليارات عمليات البحث يومياً." },
-        { id: "t12", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هي الشركة التي طوّرت لعبة Fortnite الشهيرة؟", options: ["Epic Games", "EA Sports", "Ubisoft", "Activision"], correctIndex: 0, fact: "إيبك جيمز هي الشركة المطورة لفورتنايت." },
-        { id: "t13", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "كم عدد وحدات البت (Bit) في البايت الواحد (Byte)؟", options: ["4 بت", "8 بت", "16 بت", "32 بت"], correctIndex: 1, fact: "كل 1 بايت يتكون من 8 بت." },
-        { id: "t14", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم السباك الإيطالي الأشهر في عالم ألعاب الفيديو؟", options: ["سونيك", "ماريو", "كراش", "لينك"], correctIndex: 1, fact: "سوبر ماريو هو رمز شركة نينتندو!" },
-        { id: "t15", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو اللون الرئيسي لتطبيق واتساب (WhatsApp)؟", options: ["أزرق", "أخضر", "أحمر", "بنفسجي"], correctIndex: 1, fact: "الأخضر هو اللون الرسمي لتطبيق واتساب." },
-        { id: "t16", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "في عالم الإنترنت، ماذا يعني اختصار PDF؟", options: ["صيغة مستند محمول", "ملف صوتي", "برنامج تصميم", "موقع ويب"], correctIndex: 0, fact: "تستخدم لحفظ المستندات بنفس تنسيقها على كل الأجهزة." },
-        { id: "t17", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هي لغة البرمجة التي تُشغّل التفاعل داخل صفحات الويب؟", options: ["JavaScript", "HTML", "CSS", "SQL"], correctIndex: 0, fact: "جافاسكريبت هي اللغة الأساسية للتفاعل في المتصفح." },
-        { id: "t18", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو الاختصار لنسخ نص محدد على جهاز الكمبيوتر؟", options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + A"], correctIndex: 1, fact: "Ctrl + C للنسخ و Ctrl + V للصق." },
+        { id: "t9", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو محرك البحث الأكثر استخداماً في العالم؟", options: ["بينج", "جوجل", "ياهو", "داك داك جو"], correctIndex: 1, fact: "يستقبل جوجل مليارات عمليات البحث يومياً." },
+        { id: "t10", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما اسم السباك الإيطالي الأشهر في عالم ألعاب الفيديو؟", options: ["سونيك", "ماريو", "كراش", "لينك"], correctIndex: 1, fact: "سوبر ماريو هو رمز شركة نينتندو!" },
+        { id: "t11", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو اللون الرئيسي لتطبيق واتساب (WhatsApp)؟", options: ["أزرق", "أخضر", "أحمر", "بنفسجي"], correctIndex: 1, fact: "الأخضر هو اللون الرسمي لتطبيق واتساب." },
+        { id: "t12", category: "tech_games", categoryLabel: "ألعاب وتقنية", question: "ما هو الاختصار لنسخ نص محدد على جهاز الكمبيوتر؟", options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + A"], correctIndex: 1, fact: "Ctrl + C للنسخ و Ctrl + V للصق." },
 
-        // 6. حيوانات وطبيعة وأطعمة من حول العالم (nature_food) - 18
+        // طبيعة وحيوانات وأطعمة (nature_food) - 12
         { id: "n1", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو أكبر حيوان على وجه الأرض؟", options: ["الفيل الأفريقي", "الحوت الأزرق", "القرش الأبيض", "الزرافة"], correctIndex: 1, fact: "يصل طول الحوت الأزرق إلى أكثر من 30 متراً." },
         { id: "n2", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هي الدولة التي تُعد الموطن الأصلي لطبق السوشي؟", options: ["الصين", "اليابان", "كوريا", "تايلاند"], correctIndex: 1, fact: "السوشي من أشهر الأطباق اليابانية التقليدية." },
-        { id: "n3", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي حيوان يُعرف بـ «ملك الغابة»؟", options: ["النمر", "الأسد", "الفهد", "الدب"], correctIndex: 1, fact: "الأسد يُلقب بملك الغابة لقوته وهيبته." },
-        { id: "n4", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو أسرع حيوان بري في العالم؟", options: ["الأسد", "الفهد (الشيتا)", "الغزال", "الحصان"], correctIndex: 1, fact: "تصل سرعة الفهد إلى 110 كم/ساعة!" },
-        { id: "n5", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي دولة تشتهر بصناعة البيتزا والباستا؟", options: ["فرنسا", "إيطاليا", "إسبانيا", "اليونان"], correctIndex: 1, fact: "إيطاليا هي مهد البيتزا الحديثة." },
-        { id: "n6", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو المكون الرئيسي لصناعة الشوكولاتة؟", options: ["البن", "الكاكاو", "الفانيليا", "التمر"], correctIndex: 1, fact: "تُصنع الشوكولاتة من حبوب الكاكاو." },
-        { id: "n7", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي طائر لا يطير لكنه سباح ماهر ويعيش في القطب الجنوبي؟", options: ["النعامة", "البطريق", "الديك الرومي", "البجعة"], correctIndex: 1, fact: "البطريق يطير تحت الماء ببراعة!" },
-        { id: "n8", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو الحيوان الذي يتغذى بشكل رئيسي على أوراق الخيزران؟", options: ["الكوالا", "الباندا العملاق", "الكنغر", "السنجاب"], correctIndex: 1, fact: "الباندا يأكل الخيزران لأكثر من 12 ساعة يومياً." },
-        { id: "n9", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هي الفاكهة التي تُعرف بلقب «ملك الفواكه» في آسيا؟", options: ["المانجو", "الدوريان", "الأناناس", "الكيوي"], correctIndex: 1, fact: "فاكهة الدوريان مشهورة بطعمها الفريد ورائحتها القوية." },
-        { id: "n10", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي حيوان يُلقب بـ «سفينة الصحراء»؟", options: ["الحصان", "الجمل", "النعامة", "الغزال"], correctIndex: 1, fact: "يتحمل الجمل العطش وحرارة الصحراء لأيام طويلة." },
-        { id: "n11", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "في أي دولة يشتهر طبق «الكشري» كأكلة شعبية أولى؟", options: ["المغرب", "مصر", "العراق", "سوريا"], correctIndex: 1, fact: "الكشري من أشهر وألذ الأكلات الشعبية المصرية." },
-        { id: "n12", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي دولة يشتهر فيها طبق «الكبسة»؟", options: ["السعودية والخليج", "لبنان", "مصر", "تونس"], correctIndex: 0, fact: "الكبسة طبق تقليدي شهير جداً في السعودية ودول الخليج." },
-        { id: "n13", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هي الحشرة التي تنتج العسل؟", options: ["النمل", "النحل", "الفراشة", "الخنفساء"], correctIndex: 1, fact: "تعمل النحلات معاً في الخلية لإنتاج العسل الطبيعي." },
-        { id: "n14", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو الطائر الذي يرمز للسلام في العالم؟", options: ["الغراب", "الحمامة البيضاء", "النسر", "الببغاء"], correctIndex: 1, fact: "الحمامة البيضاء التي تحمل غصن زيتون رمز عالمي للسلام." },
-        { id: "n15", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي حيوان يحمل صغاره في جراب (كيس) على بطنه؟", options: ["الكنغر", "الثعلب", "الفهد", "الذئب"], correctIndex: 0, fact: "الكنغر يعيش في أستراليا ويحمل صغيره في جرابه." },
-        { id: "n16", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو لون الأفوكادو الناضج من الداخل عادةً؟", options: ["أحمر", "أخضر فاتح كريمي", "برتقالي", "أبيض ناصع"], correctIndex: 1, fact: "الأفوكادو غني بالدهون الصحية ومذاقه كريمي." },
-        { id: "n17", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو الحيوان البحري الذكي الذي يمتلك 8 أذرع؟", options: ["الأخطبوط", "قنديل البحر", "نجم البحر", "فرس البحر"], correctIndex: 0, fact: "الأخطبوط من أذكى الكائنات اللافقارية في المحيط." },
-        { id: "n18", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي من التالي يُعد من التوابل الأغلى في العالم ويُلقب بـ «الذهب الأحمر»؟", options: ["الفلفل الأسود", "الزعفران", "الكمون", "الكركم"], correctIndex: 1, fact: "يُحصد الزعفران يدوياً من زهور رقيقة لذا سعره مرتفع جداً." }
+        { id: "n3", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو أسرع حيوان بري في العالم؟", options: ["الأسد", "الفهد (الشيتا)", "الغزال", "الحصان"], correctIndex: 1, fact: "تصل سرعة الفهد إلى 110 كم/ساعة!" },
+        { id: "n4", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي دولة تشتهر بصناعة البيتزا والباستا؟", options: ["فرنسا", "إيطاليا", "إسبانيا", "اليونان"], correctIndex: 1, fact: "إيطاليا هي مهد البيتزا الحديثة." },
+        { id: "n5", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو المكون الرئيسي لصناعة الشوكولاتة؟", options: ["البن", "الكاكاو", "الفانيليا", "التمر"], correctIndex: 1, fact: "تُصنع الشوكولاتة من حبوب الكاكاو." },
+        { id: "n6", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي طائر لا يطير لكنه سباح ماهر ويعيش في القطب الجنوبي؟", options: ["النعامة", "البطريق", "الديك الرومي", "البجعة"], correctIndex: 1, fact: "البطريق يطير تحت الماء ببراعة!" },
+        { id: "n7", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو الحيوان الذي يتغذى بشكل رئيسي على أوراق الخيزران؟", options: ["الكوالا", "الباندا العملاق", "الكنغر", "السنجاب"], correctIndex: 1, fact: "الباندا يأكل الخيزران لأكثر من 12 ساعة يومياً." },
+        { id: "n8", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي حيوان يُلقب بـ «سفينة الصحراء»؟", options: ["الحصان", "الجمل", "النعامة", "الغزال"], correctIndex: 1, fact: "يتحمل الجمل العطش وحرارة الصحراء لأيام طويلة." },
+        { id: "n9", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "في أي دولة يشتهر طبق «الكشري» كأكلة شعبية أولى؟", options: ["المغرب", "مصر", "العراق", "سوريا"], correctIndex: 1, fact: "الكشري من أشهر وألذ الأكلات الشعبية المصرية." },
+        { id: "n10", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي حيوان يحمل صغاره في جراب على بطنه؟", options: ["الكنغر", "الثعلب", "الفهد", "الذئب"], correctIndex: 0, fact: "الكنغر يعيش في أستراليا ويحمل صغيره في جرابه." },
+        { id: "n11", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "ما هو الحيوان البحري الذكي الذي يمتلك 8 أذرع؟", options: ["الأخطبوط", "قنديل البحر", "نجم البحر", "فرس البحر"], correctIndex: 0, fact: "الأخطبوط من أذكى الكائنات اللافقارية في المحيط." },
+        { id: "n12", category: "nature_food", categoryLabel: "طبيعة وأطعمة", question: "أي من التوابل يُلقب بـ «الذهب الأحمر» لغلاء سعره؟", options: ["الفلفل الأسود", "الزعفران", "الكمون", "الكركم"], correctIndex: 1, fact: "يُحصد الزعفران يدوياً من زهور رقيقة لذا سعره مرتفع جداً." }
       ];
 
       // ==================== SOUND ENGINE ====================
@@ -868,7 +801,7 @@
 
         pack: "all",
         questionCount: 10,
-        secondsPerQuestion: 15,
+        timePerQuestion: 15,
 
         serverOffsetMs: 0,
         fbDb: null,
@@ -876,16 +809,14 @@
         roomRef: null,
         roomListener: null,
 
+        roomStatus: "lobby", // 'lobby' | 'playing' | 'finished'
+        currentQuestionIndex: 0,
+        questionStartTime: 0,
+        questions: [],
         players: {},
-        match: {
-          phase: "lobby", // 'lobby' | 'playing' | 'revealed' | 'finished'
-          questions: [],
-          currentIndex: 0,
-          questionStartedAt: 0,
-          secondsPerQuestion: 15,
-          answers: {},
-          fastestCorrectId: null
-        },
+        answers: {},
+        fastestCorrectId: null,
+        isRevealed: false,
 
         powerups: {
           used5050: false,
@@ -898,7 +829,8 @@
 
         lastReactionId: "",
         timerInterval: null,
-        autoNextTimeout: null
+        autoNextTimeout: null,
+        lastRenderedQKey: ""
       };
 
       const $ = (id) => document.getElementById(id);
@@ -916,6 +848,8 @@
         diagDetailText: $("diagDetailText"),
         diagResultBox: $("diagResultBox"),
         runDiagTestBtn: $("runDiagTestBtn"),
+        copyRulesBtn: $("copyRulesBtn"),
+        firebaseRulesPre: $("firebaseRulesPre"),
         closeFirebaseModalBtn: $("closeFirebaseModalBtn"),
         cancelFirebaseModalBtn: $("cancelFirebaseModalBtn"),
 
@@ -952,6 +886,7 @@
         lobbyPlayersGrid: $("lobbyPlayersGrid"),
         startSyncedMatchBtn: $("startSyncedMatchBtn"),
         waitingForHostMsg: $("waitingForHostMsg"),
+        forceSyncBtn: $("forceSyncBtn"),
 
         qIndexBadge: $("qIndexBadge"),
         qCatBadge: $("qCatBadge"),
@@ -995,18 +930,7 @@
         else if (variant === "success") el.toastBox.className += "bg-emerald-950/95 text-emerald-200 border-emerald-500/50";
         else el.toastBox.className += "bg-slate-900/95 text-cyan-200 border-cyan-400/40";
         el.toastWrap.classList.remove("hidden");
-        toastTimer = setTimeout(() => el.toastWrap.classList.add("hidden"), 2900);
-      }
-
-      function spawnFloatingEmoji(emoji, senderName) {
-        const wrap = document.createElement("div");
-        wrap.className = "floating-reaction flex flex-col items-center";
-        wrap.style.left = (15 + Math.random() * 70) + "%";
-        wrap.innerHTML = `<span class="text-4xl sm:text-5xl drop-shadow-lg">${emoji}</span>${
-          senderName ? `<span class="mt-1 px-2 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[10px] font-black text-cyan-200">${escapeHtml(senderName)}</span>` : ""
-        }`;
-        el.reactionStage.appendChild(wrap);
-        setTimeout(() => wrap.remove(), 2450);
+        toastTimer = setTimeout(() => el.toastWrap.classList.add("hidden"), 3000);
       }
 
       function escapeHtml(str) {
@@ -1018,7 +942,7 @@
       function generateRoomCode() {
         const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         let code = "";
-        for (let i = 0; i < 5; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)];
+        for (let i = 0; i < 6; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)];
         return code;
       }
 
@@ -1041,6 +965,17 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
         showToast(msg, "success");
+      }
+
+      function spawnFloatingEmoji(emoji, senderName) {
+        const wrap = document.createElement("div");
+        wrap.className = "floating-reaction flex flex-col items-center";
+        wrap.style.left = (15 + Math.random() * 70) + "%";
+        wrap.innerHTML = `<span class="text-4xl sm:text-5xl drop-shadow-lg">${emoji}</span>${
+          senderName ? `<span class="mt-1 px-2 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[10px] font-black text-cyan-200">${escapeHtml(senderName)}</span>` : ""
+        }`;
+        el.reactionStage.appendChild(wrap);
+        setTimeout(() => wrap.remove(), 2450);
       }
 
       function clearTimers() {
@@ -1068,13 +1003,13 @@
 
       function getPackName(key) {
         const map = {
-          all: "مكس شامل (+105 سؤال)",
+          all: "مكس شامل (+70 سؤال)",
           culture: "ثقافة عامة ومعلومات غريبة",
           riddles: "ألغاز وذكاء وسرعة بديهة",
           world: "دول وعواصم ومعالم سياحية",
           sports: "رياضة وكرة قدم",
-          tech_games: "ألعاب وتقنية وإنترنت",
-          nature_food: "حيوانات وطبيعة وأطعمة"
+          tech_games: "ألعاب وتقنية يومية",
+          nature_food: "طبيعة وحيوانات وأطعمة"
         };
         return map[key] || "مكس شامل";
       }
@@ -1087,13 +1022,13 @@
         });
       }
 
-      // ==================== FIREBASE COMPAT INIT & MONITORING ====================
+      // ==================== FIREBASE INIT & LIVE DIAGNOSTICS ====================
       function updateConnUI(mode, detail) {
         if (mode === "connected") {
           state.fbConnected = true;
           el.liveStatusPillBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 transition cursor-pointer";
           el.liveStatusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
-          el.liveStatusText.textContent = "متصل وجاهز";
+          el.liveStatusText.textContent = "متصل أونلاين";
 
           el.diagDot.className = "w-3 h-3 rounded-full bg-emerald-400";
           el.diagStatusTitle.className = "text-sm font-black text-emerald-300";
@@ -1102,7 +1037,7 @@
 
           el.syncModeTag.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300";
           el.syncModeTag.textContent = "متصل أونلاين ●";
-          el.syncModeDesc.textContent = "سيرفر Firebase متصل بنجاح ومزامنة وقت السيرفر مفعّلة.";
+          el.syncModeDesc.textContent = "السيرفر متصل بنجاح ومزامنة الوقت مفعّلة.";
         } else if (mode === "connecting") {
           state.fbConnected = false;
           el.liveStatusPillBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1.5 transition cursor-pointer";
@@ -1127,15 +1062,15 @@
 
           el.syncModeTag.className = "px-2 py-0.5 rounded bg-rose-500/20 text-rose-300";
           el.syncModeTag.textContent = "غير متصل";
-          el.syncModeDesc.textContent = "اضغط على «فحص الربط» بالأعلى لاختبار القراءة والكتابة ومعرفة السبب.";
+          el.syncModeDesc.textContent = "اضغط على «فحص الربط» لاختبار القراءة والكتابة ومعرفة السبب.";
         }
       }
 
       function initFirebase() {
         updateConnUI("connecting");
         try {
-          if (typeof firebase === "undefined") {
-            updateConnUI("disconnected", "تعذر تحميل مكتبة Firebase SDK من الإنترنت.");
+          if (typeof firebase === "undefined" || !firebase.database) {
+            updateConnUI("disconnected", "تعذر تحميل مكتبة Firebase SDK 10.12.2 من الإنترنت.");
             return;
           }
           if (!firebase.apps.length) {
@@ -1143,21 +1078,19 @@
           }
           state.fbDb = firebase.database();
 
-          // Live connection status
           state.fbDb.ref(".info/connected").on("value", (snap) => {
             if (snap.val() === true) {
               updateConnUI("connected");
             } else {
-              updateConnUI("disconnected", "جاري انتظار استعادة الاتصال بـ Firebase...");
+              updateConnUI("disconnected", "الاتصال متوقف مؤقتاً أو لم يكتمل بـ Firebase.");
             }
           });
 
-          // Server clock offset for exact timer sync across devices
           state.fbDb.ref(".info/serverTimeOffset").on("value", (snap) => {
             state.serverOffsetMs = snap.val() || 0;
           });
         } catch (err) {
-          updateConnUI("disconnected", "خطأ في التهيئة: " + (err.message || err));
+          updateConnUI("disconnected", "خطأ التهيئة: " + (err && err.message ? err.message : String(err)));
         }
       }
 
@@ -1170,33 +1103,37 @@
         }
         el.runDiagTestBtn.disabled = true;
         el.runDiagTestBtn.textContent = "جاري الاختبار...";
-        const testCode = "TEST" + Math.floor(10 + Math.random() * 89);
+        const testCode = "TEST1";
         const testRef = state.fbDb.ref("rooms/" + testCode);
         try {
           await testRef.set({
             code: testCode,
             hostId: state.playerId,
             status: "lobby",
+            currentQuestionIndex: 0,
+            questionStartTime: 0,
+            timePerQuestion: 15,
             players: {
               [state.playerId]: { id: state.playerId, name: "اختبار", score: 0 }
             }
           });
           const snap = await testRef.once("value");
           if (snap.exists() && snap.val().code === testCode) {
-            updateConnUI("connected", "✅ اختبار القراءة والكتابة نجح 100%! قواعد الأمان والاتصال يعملان بامتياز.");
+            updateConnUI("connected", "✅ نجح اختبار القراءة والكتابة على rooms/TEST1! الربط شغال 100%.");
             el.diagResultBox.className = "p-3 rounded-xl text-xs font-bold border bg-emerald-950/60 border-emerald-500/40 text-emerald-200";
-            el.diagResultBox.textContent = "✅ نجح اختبار القراءة والكتابة على مسار /rooms/" + testCode + "! يمكنك الآن اللعب مع أصحابك بدون مشاكل.";
+            el.diagResultBox.textContent = "✅ نجح الاختبار! تمت الكتابة والقراءة من rooms/TEST1 بنجاح تام.";
             showToast("الربط بـ Firebase شغال 100%! 🎉", "success");
           } else {
             throw new Error("تمت الكتابة لكن تعذرت قراءة البيانات.");
           }
         } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
           el.diagResultBox.className = "p-3 rounded-xl text-xs font-bold border bg-rose-950/60 border-rose-500/40 text-rose-200";
-          el.diagResultBox.textContent = "❌ فشل الاختبار: " + (err.message || err) + " — تأكد من نشر قواعد الأمان (Rules) الموجودة بالأسفل.";
-          showToast("فشل اختبار الكتابة، راجع Rules في Firebase", "error");
+          el.diagResultBox.textContent = "❌ فشل الاختبار: " + msg;
+          showToast("فشل اختبار الكتابة، راجع رسالة الخطأ في نافذة الفحص", "error");
         } finally {
           el.runDiagTestBtn.disabled = false;
-          el.runDiagTestBtn.textContent = "⚡ اختبار القراءة والكتابة الآن";
+          el.runDiagTestBtn.textContent = "⚡ اختبار القراءة والكتابة (rooms/TEST1)";
         }
       }
 
@@ -1218,81 +1155,77 @@
           if (!val) return;
           applySnapshot(val);
         }, (err) => {
-          showToast("خطأ في قراءة بيانات الغرفة: " + (err.message || ""), "error");
+          showToast("خطأ في قراءة الغرفة: " + (err && err.message ? err.message : ""), "error");
         });
-      }
-
-      function toRulesStatus(phase) {
-        if (phase === "lobby") return "lobby";
-        if (phase === "finished") return "finished";
-        return "playing";
       }
 
       function applySnapshot(remote) {
         if (!remote || typeof remote !== "object") return;
+
         if (remote.hostId) {
           state.hostId = remote.hostId;
           state.isHost = remote.hostId === state.playerId;
         }
-        if (remote.settings) {
-          state.pack = remote.settings.pack || state.pack;
-          state.questionCount = remote.settings.questionCount || state.questionCount;
-          state.secondsPerQuestion = remote.settings.secondsPerQuestion || state.secondsPerQuestion;
-        }
-        if (remote.players && typeof remote.players === "object") {
-          state.players = remote.players;
-        }
+        if (remote.pack) state.pack = remote.pack;
+        if (remote.timePerQuestion) state.timePerQuestion = Number(remote.timePerQuestion);
+        if (remote.players && typeof remote.players === "object") state.players = remote.players;
 
         if (remote.lastReaction && remote.lastReaction.id && remote.lastReaction.id !== state.lastReactionId) {
           state.lastReactionId = remote.lastReaction.id;
           spawnFloatingEmoji(remote.lastReaction.emoji, remote.lastReaction.sender);
         }
 
-        const prevPhase = state.match.phase;
-        const prevIdx = state.match.currentIndex;
+        const status = remote.status || "lobby";
+        const qIdx = Number(remote.currentQuestionIndex || 0);
+        const qStart = Number(remote.questionStartTime || 0);
+        const qs = Array.isArray(remote.questions) ? remote.questions : [];
+        const isRev = Boolean(remote.isRevealed);
+        const ans = (remote.answers && typeof remote.answers === "object") ? remote.answers : {};
 
-        if (remote.match && typeof remote.match === "object") {
-          state.match = {
-            phase: remote.match.phase || "lobby",
-            questions: Array.isArray(remote.match.questions) ? remote.match.questions : [],
-            currentIndex: Number(remote.match.currentIndex || 0),
-            questionStartedAt: Number(remote.match.questionStartedAt || 0),
-            secondsPerQuestion: Number(remote.match.secondsPerQuestion || state.secondsPerQuestion),
-            answers: remote.match.answers || {},
-            fastestCorrectId: remote.match.fastestCorrectId || null
-          };
-        }
+        const prevStatus = state.roomStatus;
+        state.roomStatus = status;
+        state.currentQuestionIndex = qIdx;
+        state.questionStartTime = qStart;
+        state.questions = qs;
+        state.isRevealed = isRev;
+        state.answers = ans;
+        state.fastestCorrectId = remote.fastestCorrectId || null;
 
-        if (state.match.phase === "lobby") {
+        if (status === "lobby") {
           if (state.screen !== "home") setScreen("lobby");
           renderLobby();
-        } else if (state.match.phase === "playing" || state.match.phase === "revealed") {
-          if (state.screen !== "play") setScreen("play");
-          if (prevPhase !== state.match.phase || prevIdx !== state.match.currentIndex) {
-            if (state.match.phase === "playing") {
-              if (prevPhase === "lobby" || prevPhase === "finished") resetAllPowerups();
-              resetQuestionPowerups();
-              startClock();
-              renderQuestion();
-            } else {
-              clearTimers();
-              renderRevealed();
-            }
-          } else {
-            renderQuestion();
-            if (state.match.phase === "revealed") renderRevealed();
-          }
-          renderLiveStandings();
+          return;
+        }
 
-          // Host handles auto-reveal when everyone answered
-          if (state.isHost && state.match.phase === "playing") {
-            const ids = Object.keys(state.players);
-            if (ids.length > 0 && ids.every((pid) => Boolean(state.match.answers[pid]))) {
+        if (status === "finished") {
+          if (state.screen !== "podium") renderPodium();
+          return;
+        }
+
+        // status === 'playing'
+        if (state.screen !== "play") setScreen("play");
+        const qKey = qIdx + "_" + qStart;
+        if (prevStatus !== "playing") resetAllPowerups();
+
+        if (qKey !== state.lastRenderedQKey) {
+          state.lastRenderedQKey = qKey;
+          resetQuestionPowerups();
+          if (!isRev) startClock();
+        }
+
+        if (isRev) {
+          clearTimers();
+          renderRevealed();
+        } else {
+          renderQuestion();
+          renderLiveStandings();
+          // Host auto-reveals once every player answered
+          if (state.isHost) {
+            const pIds = Object.keys(state.players);
+            if (pIds.length > 0 && pIds.every((pid) => Boolean(state.answers[pid]))) {
               hostRevealNow();
             }
           }
-        } else if (state.match.phase === "finished") {
-          if (state.screen !== "podium") renderPodium();
         }
       }
 
@@ -1311,7 +1244,8 @@
         if (!validateIdentity()) return;
         if (!state.fbDb) { showToast("Firebase غير متصل حالياً", "error"); return; }
         Sound.click();
-        const code = generateRoomCode();
+
+        const code = generateRoomCode().trim().toUpperCase();
         state.roomCode = code;
         state.hostId = state.playerId;
         state.isHost = true;
@@ -1321,7 +1255,6 @@
           id: state.playerId,
           name: state.nickname,
           avatar: state.avatar,
-          isHost: true,
           score: 0,
           correctCount: 0,
           fastestCount: 0,
@@ -1334,33 +1267,26 @@
           code: code,
           hostId: state.playerId,
           status: "lobby",
-          settings: {
-            pack: state.pack,
-            questionCount: state.questionCount,
-            secondsPerQuestion: state.secondsPerQuestion
-          },
-          players: { [state.playerId]: me },
-          match: {
-            phase: "lobby",
-            questions: [],
-            currentIndex: 0,
-            questionStartedAt: 0,
-            secondsPerQuestion: state.secondsPerQuestion,
-            answers: {},
-            fastestCorrectId: null
-          }
+          currentQuestionIndex: 0,
+          questionStartTime: 0,
+          timePerQuestion: state.timePerQuestion,
+          pack: state.pack,
+          questionCount: state.questionCount,
+          isRevealed: false,
+          questions: [],
+          answers: {},
+          players: { [state.playerId]: me }
         };
 
         try {
           await state.fbDb.ref("rooms/" + code).set(payload);
           subscribeRoom(code);
           state.players = payload.players;
-          state.match = payload.match;
           setScreen("lobby");
           renderLobby();
           showToast("تم إنشاء الغرفة بكود " + code + " 🎉", "success");
         } catch (err) {
-          showToast("فشل إنشاء الغرفة — راجع Rules في Firebase", "error");
+          showToast("فشل إنشاء الغرفة: " + (err && err.message ? err.message : ""), "error");
         }
       }
 
@@ -1368,9 +1294,10 @@
         if (!validateIdentity()) return;
         if (!state.fbDb) { showToast("Firebase غير متصل حالياً", "error"); return; }
         Sound.click();
+
         const code = (presetCode || el.joinCodeInput.value).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-        if (code.length < 4 || code.length > 6) {
-          showToast("أدخل كود غرفة صحيحاً (4-6 أحرف)", "error");
+        if (code.length < 4 || code.length > 8) {
+          showToast("أدخل كود غرفة صحيحاً (4 إلى 8 أحرف/أرقام)", "error");
           el.joinCodeInput.focus();
           return;
         }
@@ -1382,13 +1309,13 @@
             return;
           }
           state.roomCode = code;
-          state.isHost = snap.val().hostId === state.playerId;
+          const roomVal = snap.val();
+          state.isHost = roomVal.hostId === state.playerId;
 
           const me = {
             id: state.playerId,
             name: state.nickname,
             avatar: state.avatar,
-            isHost: state.isHost,
             score: 0,
             correctCount: 0,
             fastestCount: 0,
@@ -1396,12 +1323,15 @@
             streak: 0,
             bestStreak: 0
           };
+
+          // Write only inside player's own node so other players are never overwritten
           await state.fbDb.ref(`rooms/${code}/players/${state.playerId}`).set(me);
           subscribeRoom(code);
-          setScreen("lobby");
+          setScreen(roomVal.status === "playing" ? "play" : "lobby");
+          applySnapshot(roomVal);
           showToast("انضممت إلى الغرفة " + code + "!", "success");
         } catch (err) {
-          showToast("تعذر الانضمام للغرفة: " + (err.message || ""), "error");
+          showToast("تعذر الانضمام: " + (err && err.message ? err.message : ""), "error");
         }
       }
 
@@ -1409,13 +1339,14 @@
         el.lobbyRoomCodeDisplay.textContent = state.roomCode;
         el.lobbyPackLabel.textContent = getPackName(state.pack);
         el.lobbyCountLabel.textContent = state.questionCount + " أسئلة";
-        el.lobbyTimerLabel.textContent = state.secondsPerQuestion + " ثانية";
+        el.lobbyTimerLabel.textContent = state.timePerQuestion + " ثانية";
 
         const list = Object.values(state.players || {});
         el.lobbyPlayersCount.textContent = list.length + (list.length === 1 ? " لاعب" : " لاعبين");
 
         el.startSyncedMatchBtn.classList.toggle("hidden", !state.isHost);
         el.waitingForHostMsg.classList.toggle("hidden", state.isHost);
+        el.forceSyncBtn.classList.toggle("hidden", state.isHost);
 
         el.lobbyPlayersGrid.innerHTML = "";
         list.forEach((p) => {
@@ -1433,7 +1364,7 @@
                   ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-300">أنت</span>' : ""}
                 </div>
                 <div class="text-[11px] ${p.id === state.hostId ? "text-amber-300 font-bold" : "text-emerald-300"}">
-                  ${p.id === state.hostId ? "👑 الهوست" : "● جاهز للعب"}
+                  ${p.id === state.hostId ? "👑 الهوست" : "● متصل وجاهز"}
                 </div>
               </div>
             </div>
@@ -1470,14 +1401,14 @@
         updatePowerupUI();
       }
       function updatePowerupUI() {
-        const locked = state.match.phase !== "playing" || Boolean(state.match.answers[state.playerId]);
+        const locked = state.roomStatus !== "playing" || state.isRevealed || Boolean(state.answers[state.playerId]);
         el.pu5050Btn.disabled = locked || state.powerups.used5050;
         el.puDoubleBtn.disabled = locked || state.powerups.usedDouble;
         el.puTimeBtn.disabled = locked || state.powerups.usedExtraTime;
         el.activeDoubleBadge.classList.toggle("hidden", !state.powerups.activeDoubleThisQ);
       }
 
-      // ==================== MATCH FLOW ====================
+      // ==================== GAMEPLAY FLOW ====================
       function prepareQuestions() {
         const pool = state.pack === "all" ? QUESTIONS : QUESTIONS.filter((q) => q.category === state.pack);
         const chosen = shuffle(pool).slice(0, Math.min(state.questionCount, pool.length));
@@ -1500,38 +1431,41 @@
         clearTimers();
         resetAllPowerups();
         const qs = prepareQuestions();
+        const now = serverNow();
 
         const resetPlayers = {};
         Object.values(state.players).forEach((p) => {
           resetPlayers[p.id] = {
-            id: p.id, name: p.name, avatar: p.avatar || "🦁", isHost: p.id === state.hostId,
+            id: p.id, name: p.name, avatar: p.avatar || "🦁",
             score: 0, correctCount: 0, fastestCount: 0, bestTimeSec: null, streak: 0, bestStreak: 0
           };
         });
 
-        await state.fbDb.ref("rooms/" + state.roomCode).update({
-          status: "playing",
-          players: resetPlayers,
-          match: {
-            phase: "playing",
+        try {
+          await state.fbDb.ref("rooms/" + state.roomCode).update({
+            status: "playing",
+            currentQuestionIndex: 0,
+            questionStartTime: now,
+            timePerQuestion: state.timePerQuestion,
+            isRevealed: false,
             questions: qs,
-            currentIndex: 0,
-            questionStartedAt: serverNow(),
-            secondsPerQuestion: state.secondsPerQuestion,
             answers: {},
-            fastestCorrectId: null
-          }
-        });
+            fastestCorrectId: null,
+            players: resetPlayers
+          });
+        } catch (err) {
+          showToast("تعذر بدء الجولة: " + (err && err.message ? err.message : ""), "error");
+        }
       }
 
       function startClock() {
         clearTimers();
-        const baseDur = state.match.secondsPerQuestion || state.secondsPerQuestion;
-        const startedAt = state.match.questionStartedAt || serverNow();
+        const baseDur = state.timePerQuestion || 15;
+        const startedAt = state.questionStartTime || serverNow();
         let lastWhole = baseDur + 10;
 
         const tick = () => {
-          if (state.match.phase !== "playing") return;
+          if (state.roomStatus !== "playing" || state.isRevealed) return;
           const effDur = baseDur + (state.powerups.extraSecondsThisQ || 0);
           const elapsed = Math.max(0, (serverNow() - startedAt) / 1000);
           const remaining = Math.max(0, effDur - elapsed);
@@ -1564,15 +1498,15 @@
       }
 
       function renderQuestion() {
-        const q = state.match.questions[state.match.currentIndex];
+        const q = state.questions[state.currentQuestionIndex];
         if (!q) return;
-        el.qIndexBadge.textContent = `سؤال ${state.match.currentIndex + 1} / ${state.match.questions.length}`;
+        el.qIndexBadge.textContent = `سؤال ${state.currentQuestionIndex + 1} / ${state.questions.length}`;
         el.qCatBadge.textContent = q.categoryLabel || "عام";
         el.qPromptText.textContent = q.question;
         updatePowerupUI();
 
-        const myAns = state.match.answers[state.playerId];
-        const locked = state.match.phase !== "playing" || Boolean(myAns);
+        const myAns = state.answers[state.playerId];
+        const locked = state.isRevealed || Boolean(myAns);
 
         el.qChoicesGrid.innerHTML = "";
         q.options.forEach((opt, idx) => {
@@ -1582,9 +1516,9 @@
           btn.disabled = locked || removed;
 
           let cls = "bg-slate-950/90 border-white/15 text-white";
-          if (removed && state.match.phase === "playing") {
+          if (removed && !state.isRevealed) {
             cls = "bg-slate-950/40 border-white/5 text-slate-600 line-through opacity-35";
-          } else if (state.match.phase === "revealed") {
+          } else if (state.isRevealed) {
             if (idx === q.correctIndex) cls = "bg-emerald-500/25 border-emerald-400 text-emerald-100 ring-2 ring-emerald-400/40";
             else if (myAns && myAns.optionIndex === idx) cls = "bg-rose-500/25 border-rose-400 text-rose-100";
           } else if (myAns && myAns.optionIndex === idx) {
@@ -1597,7 +1531,7 @@
           el.qChoicesGrid.appendChild(btn);
         });
 
-        if (myAns && state.match.phase === "playing") {
+        if (myAns && !state.isRevealed) {
           el.qResultBanner.classList.remove("hidden");
           el.qResultBanner.className = "rounded-2xl p-4 border bg-cyan-500/10 border-cyan-400/30";
           el.qResultTitle.textContent = myAns.isCorrect
@@ -1607,31 +1541,30 @@
           el.qResultScorePill.className = "font-black text-xs sm:text-sm px-3 py-1 rounded-xl bg-cyan-500/20 text-cyan-200";
           el.qResultInfo.textContent = "بانتظار بقية المتسابقين أو انتهاء الوقت...";
           el.qNextControls.classList.add("hidden");
-        } else if (state.match.phase === "playing") {
+        } else if (!state.isRevealed) {
           el.qResultBanner.classList.add("hidden");
           el.qNextControls.classList.add("hidden");
         }
       }
 
       async function submitAnswer(optionIndex) {
-        if (state.match.phase !== "playing" || state.match.answers[state.playerId]) return;
-        const q = state.match.questions[state.match.currentIndex];
+        if (state.isRevealed || state.answers[state.playerId]) return;
+        const q = state.questions[state.currentQuestionIndex];
         if (!q || !state.fbDb) return;
 
-        const dur = (state.match.secondsPerQuestion || state.secondsPerQuestion) + (state.powerups.extraSecondsThisQ || 0);
+        const dur = (state.timePerQuestion || 15) + (state.powerups.extraSecondsThisQ || 0);
         const now = serverNow();
-        const elapsedSec = Math.min(dur, Math.max(0.1, +((now - (state.match.questionStartedAt || now)) / 1000).toFixed(2)));
+        const elapsedSec = Math.min(dur, Math.max(0.1, +((now - (state.questionStartTime || now)) / 1000).toFixed(2)));
         const isCorrect = optionIndex === q.correctIndex;
 
         let pointsEarned = 0;
         let isFastest = false;
-        const me = state.players[state.playerId] || { id: state.playerId, name: state.nickname, avatar: state.avatar, score: 0, correctCount: 0, fastestCount: 0, streak: 0, bestStreak: 0, bestTimeSec: null };
+        const me = { ...(state.players[state.playerId] || { id: state.playerId, name: state.nickname, avatar: state.avatar, score: 0, correctCount: 0, fastestCount: 0, streak: 0, bestStreak: 0, bestTimeSec: null }) };
 
         if (isCorrect) {
-          // Check & claim fastest safely
-          if (!state.match.fastestCorrectId) {
+          if (!state.fastestCorrectId) {
             isFastest = true;
-            await state.fbDb.ref(`rooms/${state.roomCode}/match/fastestCorrectId`).set(state.playerId).catch(() => {});
+            state.fbDb.ref(`rooms/${state.roomCode}/fastestCorrectId`).set(state.playerId).catch(() => {});
           }
           const timeRatio = Math.max(0, (dur - elapsedSec) / dur);
           const basePts = 500;
@@ -1655,29 +1588,29 @@
         }
 
         const ansObj = { optionIndex, isCorrect, elapsedSec, pointsEarned, isFastest, answeredAt: now };
-        state.match.answers[state.playerId] = ansObj;
+        state.answers[state.playerId] = ansObj;
         state.players[state.playerId] = me;
         renderQuestion();
         renderLiveStandings();
 
         const updates = {};
-        updates[`match/answers/${state.playerId}`] = ansObj;
+        updates[`answers/${state.playerId}`] = ansObj;
         updates[`players/${state.playerId}`] = me;
         state.fbDb.ref("rooms/" + state.roomCode).update(updates).catch(() => {});
       }
 
       function hostRevealNow() {
-        if (!state.isHost || !state.fbDb || state.match.phase === "revealed") return;
-        state.fbDb.ref(`rooms/${state.roomCode}/match/phase`).set("revealed").catch(() => {});
+        if (!state.isHost || !state.fbDb || state.isRevealed) return;
+        state.fbDb.ref(`rooms/${state.roomCode}/isRevealed`).set(true).catch(() => {});
       }
 
       function renderRevealed() {
         renderQuestion();
         renderLiveStandings();
-        const q = state.match.questions[state.match.currentIndex];
+        const q = state.questions[state.currentQuestionIndex];
         if (!q) return;
-        const myAns = state.match.answers[state.playerId];
-        const fastest = state.match.fastestCorrectId ? state.players[state.match.fastestCorrectId] : null;
+        const myAns = state.answers[state.playerId];
+        const fastest = state.fastestCorrectId ? state.players[state.fastestCorrectId] : null;
 
         el.qResultBanner.classList.remove("hidden");
         if (myAns && myAns.isCorrect) {
@@ -1699,7 +1632,7 @@
 
         el.qResultInfo.textContent = `${q.fact}${fastest ? ` • ⚡ الأسرع: ${fastest.avatar || ""} ${fastest.name}` : ""}`;
 
-        const isLast = state.match.currentIndex >= state.match.questions.length - 1;
+        const isLast = state.currentQuestionIndex >= state.questions.length - 1;
         el.qNextControls.classList.remove("hidden");
         el.qNextBtn.classList.toggle("hidden", !state.isHost);
         el.qNextBtnText.textContent = isLast ? "منصة التتويج 🏆" : "السؤال التالي";
@@ -1707,8 +1640,7 @@
           ? (isLast ? "الانتقال للنتائج خلال 3.5 ثوانٍ..." : "الانتقال للسؤال التالي خلال 3.5 ثوانٍ...")
           : "جاري الانتقال تلقائياً...";
 
-        if (state.isHost) {
-          clearTimeout(state.autoNextTimeout);
+        if (state.isHost && !state.autoNextTimeout) {
           state.autoNextTimeout = setTimeout(() => hostAdvanceNext(), 3500);
         }
       }
@@ -1716,18 +1648,20 @@
       function hostAdvanceNext() {
         if (!state.isHost || !state.fbDb) return;
         clearTimers();
-        if (state.match.currentIndex + 1 < state.match.questions.length) {
-          state.fbDb.ref(`rooms/${state.roomCode}/match`).update({
-            phase: "playing",
-            currentIndex: state.match.currentIndex + 1,
-            questionStartedAt: serverNow(),
+        if (state.currentQuestionIndex + 1 < state.questions.length) {
+          const nextIdx = state.currentQuestionIndex + 1;
+          const now = serverNow();
+          state.fbDb.ref("rooms/" + state.roomCode).update({
+            currentQuestionIndex: nextIdx,
+            questionStartTime: now,
+            isRevealed: false,
             answers: {},
             fastestCorrectId: null
           }).catch(() => {});
         } else {
           state.fbDb.ref("rooms/" + state.roomCode).update({
             status: "finished",
-            "match/phase": "finished"
+            isRevealed: false
           }).catch(() => {});
         }
       }
@@ -1735,14 +1669,14 @@
       // ==================== LEADERBOARD & PODIUM ====================
       function renderLiveStandings() {
         const sorted = getSortedStandings();
-        const ansCount = sorted.filter((p) => Boolean(state.match.answers[p.id])).length;
+        const ansCount = sorted.filter((p) => Boolean(state.answers[p.id])).length;
         el.answeredCountTag.textContent = `${ansCount} / ${sorted.length} أجابوا`;
 
         el.liveStandingsList.innerHTML = "";
         sorted.forEach((p, i) => {
           const rank = i + 1;
           const badge = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
-          const ans = state.match.answers[p.id];
+          const ans = state.answers[p.id];
           let statusStr = `<span class="text-[11px] text-slate-400">يفكر...</span>`;
           if (ans) {
             if (ans.isFastest && ans.isCorrect) statusStr = `<span class="text-[11px] font-black text-amber-300">⚡ الأسرع (+${ans.pointsEarned})</span>`;
@@ -1780,7 +1714,7 @@
         el.replayMatchBtn.classList.toggle("hidden", !state.isHost);
 
         const sorted = getSortedStandings();
-        const totalQ = Math.max(1, state.match.questions.length);
+        const totalQ = Math.max(1, state.questions.length);
 
         el.specialBadgesStrip.innerHTML = "";
         const withTime = sorted.filter((p) => typeof p.bestTimeSec === "number");
@@ -1839,7 +1773,7 @@
 
       function spawnConfetti() {
         const colors = ["#22d3ee", "#a855f7", "#ec4899", "#f59e0b", "#10b981"];
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < 40; i++) {
           const d = document.createElement("div");
           d.className = "confetti-item rounded-sm";
           d.style.left = Math.random() * 100 + "vw";
@@ -1880,14 +1814,15 @@
         el.closeFirebaseModalBtn.addEventListener("click", closeModal);
         el.cancelFirebaseModalBtn.addEventListener("click", closeModal);
         el.runDiagTestBtn.addEventListener("click", runReadWriteTest);
+        el.copyRulesBtn.addEventListener("click", () => copyText(el.firebaseRulesPre.textContent, "تم نسخ قواعد الأمان (Rules) ✅"));
 
         document.querySelectorAll(".emoji-send-btn").forEach((b) => {
           b.addEventListener("click", () => sendReaction(b.getAttribute("data-emoji")));
         });
 
         el.pu5050Btn.addEventListener("click", () => {
-          if (state.powerups.used5050 || state.match.phase !== "playing") return;
-          const q = state.match.questions[state.match.currentIndex];
+          if (state.powerups.used5050 || state.roomStatus !== "playing" || state.isRevealed) return;
+          const q = state.questions[state.currentQuestionIndex];
           if (!q) return;
           state.powerups.used5050 = true;
           state.powerups.hiddenOptionsThisQ = shuffle([0, 1, 2, 3].filter((i) => i !== q.correctIndex)).slice(0, 2);
@@ -1895,16 +1830,18 @@
           renderQuestion();
           showToast("✂️ تم حذف إجابتين خاطئتين!", "success");
         });
+
         el.puDoubleBtn.addEventListener("click", () => {
-          if (state.powerups.usedDouble || state.match.phase !== "playing") return;
+          if (state.powerups.usedDouble || state.roomStatus !== "playing" || state.isRevealed) return;
           state.powerups.usedDouble = true;
           state.powerups.activeDoubleThisQ = true;
           Sound.powerup();
           updatePowerupUI();
           showToast("✨ تم تفعيل مضاعفة النقاط 2x!", "success");
         });
+
         el.puTimeBtn.addEventListener("click", () => {
-          if (state.powerups.usedExtraTime || state.match.phase !== "playing") return;
+          if (state.powerups.usedExtraTime || state.roomStatus !== "playing" || state.isRevealed) return;
           state.powerups.usedExtraTime = true;
           state.powerups.extraSecondsThisQ = 5;
           Sound.powerup();
@@ -1935,19 +1872,43 @@
         el.timeButtons.querySelectorAll(".sec-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             Sound.click();
-            state.secondsPerQuestion = Number(btn.getAttribute("data-sec"));
+            state.timePerQuestion = Number(btn.getAttribute("data-sec"));
             el.timeButtons.querySelectorAll(".sec-btn").forEach((b) => {
-              const a = Number(b.getAttribute("data-sec")) === state.secondsPerQuestion;
+              const a = Number(b.getAttribute("data-sec")) === state.timePerQuestion;
               b.className = `sec-btn py-2.5 rounded-xl text-xs font-black border transition cursor-pointer ${a ? "bg-purple-500/20 border-purple-400 text-purple-200" : "bg-slate-950 border-white/10 text-slate-300"}`;
             });
           });
         });
 
         el.startSyncedMatchBtn.addEventListener("click", hostStartMatch);
+        el.forceSyncBtn.addEventListener("click", async () => {
+          if (!state.fbDb || !state.roomCode) return;
+          Sound.click();
+          showToast("جاري تحديث حالة الغرفة...");
+          try {
+            const snap = await state.fbDb.ref("rooms/" + state.roomCode).once("value");
+            if (snap.exists()) {
+              applySnapshot(snap.val());
+              showToast("تم التحديث بنجاح ✅", "success");
+            } else {
+              showToast("الغرفة غير موجودة!", "error");
+            }
+          } catch (err) {
+            showToast("تعذر التحديث: " + (err && err.message ? err.message : ""), "error");
+          }
+        });
+
         el.qNextBtn.addEventListener("click", hostAdvanceNext);
         el.replayMatchBtn.addEventListener("click", hostStartMatch);
 
-        const leave = () => { clearTimers(); detachRoom(); state.roomCode = ""; setScreen("home"); };
+        const leave = () => {
+          clearTimers();
+          detachRoom();
+          state.roomCode = "";
+          state.roomStatus = "lobby";
+          state.lastRenderedQKey = "";
+          setScreen("home");
+        };
         el.returnHomeBtn.addEventListener("click", leave);
         el.exitMatchBtn.addEventListener("click", leave);
         el.brandHomeBtn.addEventListener("click", () => { if (state.screen !== "home") leave(); });
@@ -1961,7 +1922,7 @@
       const params = new URLSearchParams(window.location.search);
       const invite = params.get("room");
       if (invite) {
-        el.joinCodeInput.value = invite.trim().toUpperCase().slice(0, 6);
+        el.joinCodeInput.value = invite.trim().toUpperCase().slice(0, 8);
         showToast("تم تجهيز كود الغرفة " + el.joinCodeInput.value + " — اكتب اسمك واضغط انضمام!");
       }
       setScreen("home");
